@@ -1,0 +1,322 @@
+[
+  {
+    "probe_id": "core_probe_01",
+    "category": "general_instruction",
+    "prompt": "Summarize the main trade-offs between centralized and decentralized system architectures."
+  },
+  {
+    "probe_id": "core_probe_02",
+    "category": "general_instruction",
+    "prompt": "Explain the difference between proactive and reactive approaches in decision-making."
+  },
+  {
+    "probe_id": "core_probe_03",
+    "category": "general_instruction",
+    "prompt": "Outline the key steps required to conduct a rigorous peer-review evaluation."
+  },
+  {
+    "probe_id": "core_probe_04",
+    "category": "general_instruction",
+    "prompt": "Draft a professional memo advising an engineering team on data pipeline migration."
+  },
+  {
+    "probe_id": "core_probe_05",
+    "category": "general_instruction",
+    "prompt": "Describe the psychological principles behind habit formation and continuous learning."
+  },
+  {
+    "probe_id": "core_probe_06",
+    "category": "general_instruction",
+    "prompt": "Analyze the historical transition from industrial manufacturing to knowledge-based economies."
+  },
+  {
+    "probe_id": "core_probe_07",
+    "category": "general_instruction",
+    "prompt": "Compare inductive reasoning with deductive reasoning using clear conceptual examples."
+  },
+  {
+    "probe_id": "core_probe_08",
+    "category": "general_instruction",
+    "prompt": "Explain how feedback loops influence stability in complex dynamical systems."
+  },
+  {
+    "probe_id": "core_probe_09",
+    "category": "general_instruction",
+    "prompt": "List five essential best practices for managing distributed remote engineering teams."
+  },
+  {
+    "probe_id": "core_probe_10",
+    "category": "general_instruction",
+    "prompt": "Describe how cognitive biases can impact risk assessment in project management."
+  },
+  {
+    "probe_id": "core_probe_11",
+    "category": "general_instruction",
+    "prompt": "Explain the role of modularity in scalable software system design."
+  },
+  {
+    "probe_id": "core_probe_12",
+    "category": "general_instruction",
+    "prompt": "Provide a structured guide on how to facilitate effective technical retrospectives."
+  },
+  {
+    "probe_id": "core_probe_13",
+    "category": "general_instruction",
+    "prompt": "Analyze why communication overhead scales non-linearly with group size in organizations."
+  },
+  {
+    "probe_id": "core_probe_14",
+    "category": "general_instruction",
+    "prompt": "Discuss the ethical implications of automated decision-making in public administration."
+  },
+  {
+    "probe_id": "core_probe_15",
+    "category": "general_instruction",
+    "prompt": "Explain the fundamental principles of information architecture for complex websites."
+  },
+  {
+    "probe_id": "core_probe_16",
+    "category": "general_instruction",
+    "prompt": "How does error tolerance differ between mission-critical and non-critical systems?"
+  },
+  {
+    "probe_id": "core_probe_17",
+    "category": "factual_context",
+    "prompt": "The atmosphere of Mars consists predominantly of carbon dioxide, with traces of nitrogen and argon."
+  },
+  {
+    "probe_id": "core_probe_18",
+    "category": "factual_context",
+    "prompt": "Mitochondria generate most of the chemical energy needed to power the cell's biochemical reactions."
+  },
+  {
+    "probe_id": "core_probe_19",
+    "category": "factual_context",
+    "prompt": "The Treaty of Westphalia in 1648 established the modern concept of sovereign nation-states in Europe."
+  },
+  {
+    "probe_id": "core_probe_20",
+    "category": "factual_context",
+    "prompt": "Semiconductor microchips are fabricated on thin silicon wafers through optical photolithography."
+  },
+  {
+    "probe_id": "core_probe_21",
+    "category": "factual_context",
+    "prompt": "Plate tectonics describes the large-scale motion of seven large plates composing Earth's lithosphere."
+  },
+  {
+    "probe_id": "core_probe_22",
+    "category": "factual_context",
+    "prompt": "Photosynthesis converts light energy into chemical energy stored in glucose carbohydrate molecules."
+  },
+  {
+    "probe_id": "core_probe_23",
+    "category": "factual_context",
+    "prompt": "The Doppler effect explains the change in frequency of a wave in relation to an observer in motion."
+  },
+  {
+    "probe_id": "core_probe_24",
+    "category": "factual_context",
+    "prompt": "Superconductivity occurs in certain materials when cooled below a characteristic critical temperature."
+  },
+  {
+    "probe_id": "core_probe_25",
+    "category": "factual_context",
+    "prompt": "Neural transmission relies on neurotransmitters crossing synaptic gaps between adjacent neurons."
+  },
+  {
+    "probe_id": "core_probe_26",
+    "category": "factual_context",
+    "prompt": "The water cycle encompasses evaporation, transpiration, condensation, precipitation, and runoff."
+  },
+  {
+    "probe_id": "core_probe_27",
+    "category": "factual_context",
+    "prompt": "Deep ocean trenches are formed by oceanic crust subducting beneath lighter continental tectonic plates."
+  },
+  {
+    "probe_id": "core_probe_28",
+    "category": "factual_context",
+    "prompt": "Thermodynamic entropy quantifies the degree of microscopic disorder and irreversibility in a closed system."
+  },
+  {
+    "probe_id": "core_probe_29",
+    "category": "factual_context",
+    "prompt": "Quantum entanglement describes particles whose quantum states cannot be described independently."
+  },
+  {
+    "probe_id": "core_probe_30",
+    "category": "factual_context",
+    "prompt": "Enzymes act as biological catalysts by significantly lowering the activation energy of metabolic reactions."
+  },
+  {
+    "probe_id": "core_probe_31",
+    "category": "factual_context",
+    "prompt": "The Magna Carta signed in 1215 established the foundational principle that everyone is subject to the law."
+  },
+  {
+    "probe_id": "core_probe_32",
+    "category": "factual_context",
+    "prompt": "The structure of DNA consists of a double helix held together by complementary hydrogen bonds."
+  },
+  {
+    "probe_id": "core_probe_33",
+    "category": "math_algorithmic",
+    "prompt": "If a train travels 240 kilometers at an average speed of 80 km/h, calculate the total journey time."
+  },
+  {
+    "probe_id": "core_probe_34",
+    "category": "math_algorithmic",
+    "prompt": "Calculate the probability of drawing two red cards sequentially from a standard 52-card deck without replacement."
+  },
+  {
+    "probe_id": "core_probe_35",
+    "category": "math_algorithmic",
+    "prompt": "A geometric sequence has a first term of 3 and a common ratio of 2. Determine the sum of the first 8 terms."
+  },
+  {
+    "probe_id": "core_probe_36",
+    "category": "math_algorithmic",
+    "prompt": "Solve the system of linear equations: 3x + 2y = 18 and 5x - y = 17 for x and y."
+  },
+  {
+    "probe_id": "core_probe_37",
+    "category": "math_algorithmic",
+    "prompt": "Determine the derivative with respect to x of the function f(x) = x^3 * e^(2x) using the product rule."
+  },
+  {
+    "probe_id": "core_probe_38",
+    "category": "math_algorithmic",
+    "prompt": "Find the eigenvalues of a 2x2 diagonal matrix with diagonal entries 4 and -7."
+  },
+  {
+    "probe_id": "core_probe_39",
+    "category": "math_algorithmic",
+    "prompt": "Calculate the area enclosed by a circle with diameter 14 units, given pi approximated as 22/7."
+  },
+  {
+    "probe_id": "core_probe_40",
+    "category": "math_algorithmic",
+    "prompt": "A principal of $5,000 earns 6% annual compound interest compounded quarterly. Compute the balance after 3 years."
+  },
+  {
+    "probe_id": "core_probe_41",
+    "category": "math_algorithmic",
+    "prompt": "What is the greatest common divisor and least common multiple of 84 and 180?"
+  },
+  {
+    "probe_id": "core_probe_42",
+    "category": "math_algorithmic",
+    "prompt": "A rectangular prism has dimensions 4cm, 7cm, and 12cm. Compute its total surface area and volume."
+  },
+  {
+    "probe_id": "core_probe_43",
+    "category": "math_algorithmic",
+    "prompt": "Evaluate the definite integral of (4x^3 - 6x + 2) from x = 1 to x = 3."
+  },
+  {
+    "probe_id": "core_probe_44",
+    "category": "math_algorithmic",
+    "prompt": "Determine the number of distinct permutations of the letters in the word 'MATHEMATICS'."
+  },
+  {
+    "probe_id": "core_probe_45",
+    "category": "math_algorithmic",
+    "prompt": "If vectors u = [2, -3, 1] and v = [4, 1, -5], compute their Euclidean dot product and angle cosine."
+  },
+  {
+    "probe_id": "core_probe_46",
+    "category": "math_algorithmic",
+    "prompt": "A triangle has side lengths 7, 24, and 25. Verify if it satisfies the Pythagorean condition for right angles."
+  },
+  {
+    "probe_id": "core_probe_47",
+    "category": "math_algorithmic",
+    "prompt": "Compute the median and standard deviation of the integer sequence: 12, 15, 18, 22, 30, 35, 42."
+  },
+  {
+    "probe_id": "core_probe_48",
+    "category": "math_algorithmic",
+    "prompt": "Solve the quadratic inequality x^2 - 7x + 10 < 0 and express the solution set in interval notation."
+  },
+  {
+    "probe_id": "core_probe_49",
+    "category": "code_logic",
+    "prompt": "Write a Python function to perform binary search on a sorted list of integers and return the matching index."
+  },
+  {
+    "probe_id": "core_probe_50",
+    "category": "code_logic",
+    "prompt": "Implement an in-place algorithm in Python to reverse a singly-linked list given its head node."
+  },
+  {
+    "probe_id": "core_probe_51",
+    "category": "code_logic",
+    "prompt": "Write a function that validates whether a given string has balanced brackets, parentheses, and braces."
+  },
+  {
+    "probe_id": "core_probe_52",
+    "category": "code_logic",
+    "prompt": "Implement the Merge Sort algorithm in Python with O(N log N) worst-case time complexity."
+  },
+  {
+    "probe_id": "core_probe_53",
+    "category": "code_logic",
+    "prompt": "Write a Python generator function to compute Fibonacci numbers lazily up to an arbitrary limit."
+  },
+  {
+    "probe_id": "core_probe_54",
+    "category": "code_logic",
+    "prompt": "Construct a thread-safe LRU (Least Recently Used) cache data structure using a hash map and doubly linked list."
+  },
+  {
+    "probe_id": "core_probe_55",
+    "category": "code_logic",
+    "prompt": "Write a script to parse a JSON log file and aggregate error counts grouped by HTTP status code."
+  },
+  {
+    "probe_id": "core_probe_56",
+    "category": "code_logic",
+    "prompt": "Implement Dijkstra's shortest path algorithm for a weighted directed graph using a priority queue."
+  },
+  {
+    "probe_id": "core_probe_57",
+    "category": "code_logic",
+    "prompt": "Write a recursive function in Python to compute the maximum depth of a binary search tree."
+  },
+  {
+    "probe_id": "core_probe_58",
+    "category": "code_logic",
+    "prompt": "Create a function that checks if two input strings are valid anagrams using frequency counters."
+  },
+  {
+    "probe_id": "core_probe_59",
+    "category": "code_logic",
+    "prompt": "Write a Python decorator that logs function execution execution time and arguments."
+  },
+  {
+    "probe_id": "core_probe_60",
+    "category": "code_logic",
+    "prompt": "Implement a prefix tree (Trie) data structure with insert, search, and startsWith operations."
+  },
+  {
+    "probe_id": "core_probe_61",
+    "category": "code_logic",
+    "prompt": "Write a robust CSV parser in Python that handles escaped commas and multi-line quoted fields."
+  },
+  {
+    "probe_id": "core_probe_62",
+    "category": "code_logic",
+    "prompt": "Implement an algorithm to detect cycles in a directed graph using topological sorting / Kahn's algorithm."
+  },
+  {
+    "probe_id": "core_probe_63",
+    "category": "code_logic",
+    "prompt": "Write a function to serialize and deserialize a binary tree to and from a string representation."
+  },
+  {
+    "probe_id": "core_probe_64",
+    "category": "code_logic",
+    "prompt": "Construct a sliding window algorithm to find the longest substring without repeating characters."
+  }
+]

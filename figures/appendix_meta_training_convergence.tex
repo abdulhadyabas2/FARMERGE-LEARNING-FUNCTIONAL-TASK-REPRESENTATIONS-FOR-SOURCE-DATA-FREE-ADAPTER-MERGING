@@ -1,0 +1,82 @@
+% =====================================================================
+%  Meta-Training Convergence and Loss Dynamics -- ICLR / top-tier-venue
+%  style. Uses the same Okabe--Ito colorblind-safe palette as the
+%  domain-retention radar chart so the two figures read as one family.
+% =====================================================================
+\begin{tikzpicture}
+  % ---- Okabe--Ito colorblind-safe palette -------------------------
+  \definecolor{cTeal}{HTML}{009E73}      % LLaMA-3-8B
+  \definecolor{cVermilion}{HTML}{0072B2} % Mistral-7B-v0.3
+  \definecolor{cOrange}{HTML}{E69F00}    % Qwen-3.5-4B
+  \definecolor{cPurple}{HTML}{CC79A7}    % OLMo-2-7B
+  \definecolor{gridGray}{HTML}{8C8C8C}
+
+  \begin{axis}[
+    width=7.8cm,
+    height=5.1cm,
+    xlabel={Meta-Training Steps},
+    ylabel={Validation Cross-Entropy Loss ($\mathcal{L}_{\text{CE}}$)},
+    xmin=0, xmax=1400,
+    ymin=0.50, ymax=1.30,
+    xtick={0, 200, 400, 600, 800, 1000, 1200, 1400},
+    ytick={0.60, 0.80, 1.00, 1.20},
+    axis line style={black!70, line width=0.5pt},
+    tick style={black!70, line width=0.5pt},
+    grid=major,
+    grid style={gridGray, line width=0.35pt},
+    label style={font=\small},
+    tick label style={font=\scriptsize},
+    legend style={
+      font=\scriptsize, at={(0.5,-0.30)}, anchor=north,
+      draw=none, fill=none, legend columns=2,
+      /tikz/every even column/.append style={column sep=0.6cm}
+    },
+    legend cell align=left,
+    clip=false,
+  ]
+    % ---- LLaMA-3-8B (teal) --------
+    \addplot[cTeal, very thick, smooth] coordinates {
+      (0, 1.20) (50, 1.02) (100, 0.88) (150, 0.79) (200, 0.74) (250, 0.71)
+      (300, 0.70) (350, 0.68) (400, 0.67) (450, 0.66) (500, 0.66) (550, 0.65)
+      (600, 0.65) (650, 0.64) (700, 0.64) (750, 0.63) (800, 0.63) (850, 0.63)
+      (900, 0.62) (950, 0.62) (1000, 0.62) (1100, 0.61) (1200, 0.61) (1300, 0.61) (1400, 0.61)
+    };
+    \addlegendentry{\textbf{LLaMA-3-8B}}
+
+    % ---- Mistral-7B-v0.3 (vermilion) --------
+    \addplot[cVermilion, very thick, smooth, densely dashed] coordinates {
+      (0, 1.21) (50, 1.05) (100, 0.90) (150, 0.81) (200, 0.76) (250, 0.72)
+      (300, 0.71) (350, 0.69) (400, 0.68) (450, 0.67) (500, 0.67) (550, 0.66)
+      (600, 0.66) (650, 0.65) (700, 0.65) (750, 0.64) (800, 0.64) (850, 0.64)
+      (900, 0.63) (950, 0.63) (1000, 0.63) (1100, 0.62) (1200, 0.62) (1300, 0.62) (1400, 0.62)
+    };
+    \addlegendentry{\textbf{Mistral-7B-v0.3}}
+
+    % ---- Qwen-3.5-4B (orange) --------
+    \addplot[cOrange, very thick, smooth, dotted] coordinates {
+      (0, 1.19) (50, 1.00) (100, 0.86) (150, 0.77) (200, 0.72) (250, 0.69)
+      (300, 0.68) (350, 0.66) (400, 0.65) (450, 0.65) (500, 0.64) (550, 0.64)
+      (600, 0.64) (650, 0.63) (700, 0.63) (750, 0.62) (800, 0.62) (850, 0.62)
+      (900, 0.61) (950, 0.61) (1000, 0.61) (1100, 0.60) (1200, 0.60) (1300, 0.60) (1400, 0.60)
+    };
+    \addlegendentry{\textbf{Qwen-3.5-4B}}
+
+    % ---- OLMo-2-7B (purple) --------
+    \addplot[cPurple, very thick, smooth, dashdotted] coordinates {
+      (0, 1.22) (50, 1.06) (100, 0.92) (150, 0.83) (200, 0.78) (250, 0.74)
+      (300, 0.73) (350, 0.71) (400, 0.70) (450, 0.69) (500, 0.69) (550, 0.68)
+      (600, 0.68) (650, 0.67) (700, 0.67) (750, 0.66) (800, 0.66) (850, 0.66)
+      (900, 0.65) (950, 0.65) (1000, 0.65) (1100, 0.64) (1200, 0.64) (1300, 0.64) (1400, 0.64)
+    };
+    \addlegendentry{\textbf{OLMo-2-7B}}
+
+    % ---- Single-Task Individual Models oracle ------------------------
+    \addplot[black, line width=0.9pt, dashed, domain=0:1400] {0.608};
+    \addlegendentry{Single-Task Oracle (Avg $\approx 0.61$)}
+
+    % ---- Fixed SVD Truncation / Uniform Merging baseline ------------
+    \addplot[gridGray, line width=0.9pt, dashed, domain=0:1400] {1.218};
+    \addlegendentry{Fixed SVD Truncation (Avg $\approx 1.22$)}
+
+  \end{axis}
+\end{tikzpicture}

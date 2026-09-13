@@ -1,0 +1,154 @@
+% ================================================================
+% Multi-Task Scalability, Scaling Sensitivity, and
+% Scaling Coefficient Dynamics
+% Redesigned for camera-ready (ICLR-style) presentation.
+% Color palette: Okabe--Ito (colorblind-safe, print-safe) --
+% kept consistent with the companion appendix figures: teal
+% always denotes FARMerge (ours); panel (c) uses a cool->warm
+% ramp to encode increasing task count K.
+%
+% Required preamble (add once, outside this file, if not already present):
+%   \usepackage{amsmath}
+%   \usepackage{pgfplots}
+%   \pgfplotsset{compat=1.18}
+%   \usetikzlibrary{calc}
+% ================================================================
+\begin{tikzpicture}[font=\sffamily]
+  \definecolor{cBlue}{HTML}{0072B2}       % baseline method (DARE-TIES)
+  \definecolor{cTeal}{HTML}{009E73}       % FARMerge (ours)
+  \definecolor{cVermillion}{HTML}{E69F00} % baseline method (Task Arithmetic) / high-K
+  \definecolor{cOrange}{HTML}{8C8C8C}     % mid-high K
+  \definecolor{cSkyBlue}{HTML}{0072B2}    % low K
+  \definecolor{cGrey}{HTML}{8C8C8C}       % reference lines
+  \definecolor{cDark}{HTML}{262626}
+
+  \pgfplotsset{
+    every axis/.append style={
+      line width=0.4pt,
+      axis line style={draw=cDark},
+      tick style={draw=cDark, line width=0.4pt},
+      title style={font=\sffamily\bfseries\small, at={(0.5,1.03)}, anchor=south, text=cDark},
+      label style={font=\sffamily\small, text=cDark},
+      tick label style={font=\sffamily\footnotesize, text=cDark},
+      grid=major,
+      grid style={line width=0.3pt, draw=cDark!12},
+      legend cell align=left,
+      legend style={
+        font=\sffamily\footnotesize, draw=cDark!30, line width=0.3pt,
+        fill=white, fill opacity=0.92, draw opacity=1, text opacity=1,
+      },
+    }
+  }
+
+  % -------------------------------------------------------------
+  % Subplot (a): Performance vs. Number of Tasks K
+  % -------------------------------------------------------------
+  \begin{axis}[
+    name=ax1,
+    width=5.3cm,
+    height=4.2cm,
+    title={(a) Multi-Task Scalability},
+    xlabel={Number of tasks $K$},
+    ylabel={Avg.\ normalized retention},
+    ymin=0.70, ymax=1.03,
+    xmin=2, xmax=12,
+    xtick={2,4,6,8,10,12},
+    ytick={0.70,0.80,0.90,1.00},
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2},
+    legend style={at={(0.5,-0.42)}, anchor=north, legend columns=2},
+  ]
+    \addplot[cGrey, densely dotted, line width=1.0pt, domain=2:12] {1.00};
+    \addlegendentry{Oracle}
+    \addplot[cGrey!80, dashed, line width=0.9pt, domain=2:12] {0.746};
+    \addlegendentry{Base model}
+
+    \addplot[cVermillion, thick, mark=square*, mark size=1.1pt, mark options={fill=cVermillion}] coordinates {
+      (2, 0.968) (4, 0.934) (6, 0.912) (8, 0.899) (10, 0.884) (12, 0.875)
+    };
+    \addlegendentry{Task arithmetic}
+
+    \addplot[cBlue, thick, mark=triangle*, mark size=1.3pt, mark options={fill=cBlue}] coordinates {
+      (2, 0.987) (4, 0.974) (6, 0.966) (8, 0.961) (10, 0.954) (12, 0.950)
+    };
+    \addlegendentry{DARE-TIES}
+
+    \addplot[cTeal, very thick, mark=*, mark size=1.3pt, mark options={fill=cTeal}] coordinates {
+      (2, 0.997) (4, 0.994) (6, 0.992) (8, 0.990) (10, 0.988) (12, 0.987)
+    };
+    \addlegendentry{\textbf{FARMerge (ours)}}
+  \end{axis}
+
+  % -------------------------------------------------------------
+  % Subplot (b): Optimal Scaling Coefficient vs. K
+  % -------------------------------------------------------------
+  \begin{axis}[
+    name=ax2,
+    at={($(ax1.east)+(1.55cm,0)$)},
+    anchor=west,
+    width=5.3cm,
+    height=4.2cm,
+    title={(b) Optimal Scaling Coefficient},
+    xlabel={Number of tasks $K$},
+    ylabel={Optimal scaling $\lambda^*$},
+    ymin=0.20, ymax=0.70,
+    xmin=2, xmax=12,
+    xtick={2,4,6,8,10,12},
+    ytick={0.20,0.30,0.40,0.50,0.60,0.70},
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2},
+    legend style={at={(0.5,-0.42)}, anchor=north, legend columns=1},
+  ]
+    \addplot[only marks, mark=*, mark size=1.0pt, color=cGrey!80] coordinates {
+      (2, 0.55) (2, 0.50) (2, 0.45) (2, 0.40) (2, 0.35) (2, 0.30)
+      (4, 0.50) (4, 0.45) (4, 0.40) (4, 0.37) (4, 0.35) (4, 0.30)
+      (6, 0.42) (6, 0.38) (6, 0.35) (6, 0.33) (6, 0.30) (6, 0.28)
+      (8, 0.38) (8, 0.35) (8, 0.33) (8, 0.31) (8, 0.28) (8, 0.26)
+      (10, 0.35) (10, 0.32) (10, 0.30) (10, 0.28) (10, 0.26) (10, 0.25)
+      (12, 0.33) (12, 0.30) (12, 0.28) (12, 0.26) (12, 0.25) (12, 0.24)
+    };
+    \addlegendentry{Sampled subsets}
+
+    \addplot[thick, cBlue, domain=2:12] {0.62 / sqrt(x)};
+    \addlegendentry{Decay fit $\propto 1/\sqrt{K}$}
+
+    \addplot[very thick, cTeal, dashed, domain=2:12] {0.52};
+    \addlegendentry{\textbf{FARMerge: mean effective $\bar{\alpha}$}}
+  \end{axis}
+
+  % -------------------------------------------------------------
+  % Subplot (c): Accuracy vs. Global Scaling Coefficient
+  % -------------------------------------------------------------
+  \begin{axis}[
+    name=ax3,
+    at={($(ax2.east)+(1.55cm,0)$)},
+    anchor=west,
+    width=5.3cm,
+    height=4.2cm,
+    title={(c) Sensitivity to Scaling $\lambda$},
+    xlabel={Global scaling coefficient $\lambda$},
+    ylabel={Avg.\ retention (\%)},
+    ymin=40, ymax=104,
+    xmin=0.0, xmax=1.0,
+    xtick={0.0,0.2,0.4,0.6,0.8,1.0},
+    legend style={at={(0.5,-0.42)}, anchor=north, legend columns=2},
+  ]
+    \addplot[thick, cSkyBlue, mark=*, mark size=0.9pt, mark options={fill=cSkyBlue}] coordinates {
+      (0.0, 74.6) (0.1, 80.2) (0.2, 87.5) (0.3, 93.4) (0.4, 97.2) (0.5, 99.1) (0.6, 99.7) (0.7, 99.4) (0.8, 98.8) (0.9, 98.1) (1.0, 97.2)
+    };
+    \addlegendentry{$K=2$ tasks}
+
+    \addplot[thick, cTeal, mark=square*, mark size=0.9pt, mark options={fill=cTeal}] coordinates {
+      (0.0, 74.6) (0.1, 80.0) (0.2, 87.0) (0.3, 92.8) (0.4, 96.8) (0.5, 99.4) (0.6, 98.5) (0.7, 96.4) (0.8, 93.8) (0.9, 90.5) (1.0, 86.8)
+    };
+    \addlegendentry{$K=4$ tasks}
+
+    \addplot[thick, cOrange, mark=triangle*, mark size=1.0pt, mark options={fill=cOrange}] coordinates {
+      (0.0, 74.6) (0.1, 79.5) (0.2, 86.1) (0.3, 92.0) (0.4, 97.5) (0.5, 96.8) (0.6, 94.0) (0.7, 89.2) (0.8, 83.5) (0.9, 76.8) (1.0, 68.4)
+    };
+    \addlegendentry{$K=8$ tasks}
+
+    \addplot[thick, cVermillion, mark=diamond*, mark size=1.0pt, mark options={fill=cVermillion}] coordinates {
+      (0.0, 74.6) (0.1, 79.1) (0.2, 85.4) (0.3, 91.2) (0.4, 95.0) (0.5, 93.2) (0.6, 88.5) (0.7, 81.4) (0.8, 72.8) (0.9, 63.2) (1.0, 52.0)
+    };
+    \addlegendentry{$K=12$ tasks}
+  \end{axis}
+\end{tikzpicture}

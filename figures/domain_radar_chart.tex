@@ -1,0 +1,72 @@
+% ============================================================
+% (a) Domain-wise RETENTION (%) -- all series in the same units,
+%     computed from the same aggregate as Table 1. Mean over 4 families.
+%     Authored at final print size; do NOT resizebox.
+% ============================================================
+\input{_style.tex}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\sffamily\fontsize{7}{8.4}\selectfont]
+
+\def\R{2.05}
+
+% ---- rings: axis spans 80..100 retention ----
+\foreach \v in {80,85,90,95,100} {
+  \pgfmathsetmacro{\f}{(\v-80)/20}
+  \draw[fmGridGray, line width=0.4pt]
+    (90:\R*\f) -- (30:\R*\f) -- (330:\R*\f) -- (270:\R*\f) -- (210:\R*\f) -- (150:\R*\f) -- cycle;
+}
+\foreach \ang in {90,30,330,270,210,150} \draw[fmGridGray, line width=0.4pt] (0,0) -- (\ang:\R);
+
+
+% ---- axis labels ----
+\node[anchor=south, text=fmNavy, font=\sffamily\bfseries\fontsize{7}{8.4}\selectfont] at (90:\R+0.16)  {NLU \& Inf.};
+\node[anchor=west,  text=fmNavy, font=\sffamily\bfseries\fontsize{7}{8.4}\selectfont] at (30:\R+0.10)  {BoolQ};
+\node[anchor=west,  text=fmNavy, font=\sffamily\bfseries\fontsize{7}{8.4}\selectfont] at (330:\R+0.10) {Common.};
+\node[anchor=north, text=fmNavy, font=\sffamily\bfseries\fontsize{7}{8.4}\selectfont] at (270:\R+0.16) {Math};
+\node[anchor=east,  text=fmNavy, font=\sffamily\bfseries\fontsize{7}{8.4}\selectfont] at (210:\R+0.10) {Coding};
+\node[anchor=east,  text=fmNavy, font=\sffamily\bfseries\fontsize{7}{8.4}\selectfont] at (150:\R+0.10) {Summ.};
+
+
+% ---- Task Arithmetic ----
+\def\TA{(90:\R*0.570) -- (30:\R*0.478) -- (330:\R*0.500) -- (270:\R*0.360) -- (210:\R*0.020) -- (150:\R*0.020) -- cycle}
+\fill[fmOrange, opacity=0.08] \TA;
+\draw[fmOrange, line width=0.85pt, dash pattern=on 3.4pt off 2.0pt] \TA;
+
+% ---- DARE-TIES ----
+\def\DT{(90:\R*0.835) -- (30:\R*0.801) -- (330:\R*0.810) -- (270:\R*0.744) -- (210:\R*0.465) -- (150:\R*0.483) -- cycle}
+\fill[fmBlue, opacity=0.08] \DT;
+\draw[fmBlue, line width=0.85pt, dash pattern=on 0.6pt off 1.6pt] \DT;
+
+% ---- FARMerge ----
+\def\FM{(90:\R*0.955) -- (30:\R*0.949) -- (330:\R*0.954) -- (270:\R*0.922) -- (210:\R*0.868) -- (150:\R*0.871) -- cycle}
+\fill[fmTeal, opacity=0.16] \FM;
+\draw[fmTeal, line width=1.15pt] \FM;
+\foreach \a/\f in {90/0.955, 30/0.949, 330/0.954, 270/0.922, 210/0.868, 150/0.871}
+  \fill[fmTeal] (\a:\R*\f) circle (1.15pt);
+
+% ---- ring labels: placed at 300 deg, BETWEEN the Math (270) and Common. (330)
+%      spokes, so they never collide with an axis label. Origin (80) is labelled
+%      explicitly: the radial axis is truncated and must say so.
+\foreach \v in {85,90,95,100} {
+  \pgfmathsetmacro{\f}{(\v-80)/20}
+  \node[fill=white, fill opacity=1, text opacity=1, rounded corners=0.6pt, inner sep=1.3pt,
+        text=fmGray, font=\sffamily\fontsize{5.8}{7}\selectfont]
+    at (300:\R*\f) {\v};
+}
+\node[fill=white, fill opacity=1, text opacity=1, rounded corners=0.6pt, inner sep=1.3pt,
+      text=fmGray, font=\sffamily\fontsize{5.8}{7}\selectfont] at (0,0) {80};
+
+
+% ---- legend ----
+\begin{scope}[shift={(0,-\R-1.02)}]
+  \draw[fmTeal, line width=1.15pt] (-3.05,0) -- (-2.70,0);
+  \fill[fmTeal] (-2.875,0) circle (1.15pt);
+  \node[anchor=west, text=fmNavy, font=\sffamily\bfseries\fontsize{6.4}{7.6}\selectfont] at (-2.63,0) {FARMerge (Ours)};
+
+  \draw[fmBlue, line width=0.85pt, dash pattern=on 0.6pt off 1.6pt] (-0.30,0) -- (0.05,0);
+  \node[anchor=west, text=fmNavy, font=\sffamily\fontsize{6.4}{7.6}\selectfont] at (0.12,0) {DARE-TIES};
+
+  \draw[fmOrange, line width=0.85pt, dash pattern=on 3.4pt off 2.0pt] (1.62,0) -- (1.97,0);
+  \node[anchor=west, text=fmNavy, font=\sffamily\fontsize{6.4}{7.6}\selectfont] at (2.04,0) {Task Arith.};
+\end{scope}
+
+\end{tikzpicture}

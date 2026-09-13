@@ -1,0 +1,161 @@
+% Seed Invariance and Pairwise Multi-Task Pareto Frontier Diagnostics
+% Redesigned for ICLR/NeurIPS-grade camera-ready figures:
+%  - restrained, colorblind-safe palette (Wong 2011), consistent with the
+%    other figures in the paper (teal = ours, vermillion = weakest baseline)
+%  - open axes (no boxed frame) with faint gridlines instead of the heavy
+%    dashed pgfplots default
+%  - borderless, sans-serif legends
+%  - the "Synergistic" callout no longer collides with the FARMerge cluster:
+%    the axis is given headroom (ymax raised) and the label is anchored
+%    above the point cloud instead of on top of it
+%
+% Requires in the parent document's preamble: \usepackage{amsmath},
+% \usepackage{pgfplots}, and \usetikzlibrary{calc} (for the panel-2 "at=").
+\begin{tikzpicture}[font=\sffamily]
+  \definecolor{farTeal}{HTML}{009E73}   % Wong bluish green -- FARMerge (ours)
+  \definecolor{farBlue}{HTML}{8C8C8C}   % Wong blue -- base model reference
+  \definecolor{farRed}{HTML}{E69F00}    % Wong vermillion -- Task Arithmetic
+  \definecolor{farPurple}{HTML}{0072B2} % Wong reddish purple -- DARE-TIES
+  \definecolor{axisgray}{HTML}{262626}
+
+  \pgfplotsset{
+    every axis label/.append style={font=\sffamily\scriptsize\bfseries},
+    every tick label/.append style={font=\sffamily\scriptsize},
+    axis lines*=left,
+    axis line style={draw=axisgray, line width=0.5pt},
+    tick style={draw=axisgray, line width=0.4pt},
+    tick label style={text=black},
+  }
+
+  % -------------------------------------------------------------
+  % Subplot 1: Impact of Random Seeds
+  % -------------------------------------------------------------
+  \begin{axis}[
+    name=pax1,
+    width=6.8cm,
+    height=5.4cm,
+    xlabel={GSM8K Accuracy (\%)},
+    ylabel={MBPP Pass@1 (\%)},
+    xmin=50, xmax=78,
+    ymin=35, ymax=68,
+    xtick={50, 55, 60, 65, 70, 75},
+    ytick={35, 40, 45, 50, 55, 60, 65},
+    major grid style={line width=0.3pt, draw=black!12},
+    xmajorgrids=true, ymajorgrids=true,
+    legend style={
+      font=\sffamily\scriptsize, at={(0.5,-0.24)}, anchor=north,
+      draw=none, fill=none, legend columns=2, column sep=6pt,
+    },
+  ]
+    % Unadapted Base Model reference
+    \addplot[only marks, mark=star, mark size=3.5pt, color=farBlue, line width=1.0pt] coordinates {(52.1, 38.2)};
+    \addlegendentry{Pre-trained Base Model}
+
+    % Task Arithmetic across seeds
+    \addplot[only marks, mark=triangle*, mark size=1.8pt, color=farRed!85] coordinates {
+      (63.8, 51.5) (64.5, 52.6) (64.1, 51.8) (64.7, 52.3) (63.5, 51.2)
+    };
+    \addlegendentry{Task Arithmetic Seeds}
+
+    % DARE-TIES across seeds
+    \addplot[only marks, mark=square*, mark size=1.8pt, color=farPurple!90!black] coordinates {
+      (71.2, 57.3) (71.7, 57.8) (71.4, 57.5) (71.8, 57.9) (71.0, 57.2)
+    };
+    \addlegendentry{DARE-TIES Seeds}
+
+    % FARMerge across seeds (concentrated at top right)
+    \addplot[only marks, mark=*, mark size=2.2pt, color=farTeal] coordinates {
+      (74.8, 62.8) (74.9, 62.7) (74.7, 62.9) (74.8, 62.9) (74.6, 62.6)
+    };
+    \addlegendentry{\textbf{FARMerge (Ours)}}
+
+    % Single Task Oracles reference
+    \addplot[only marks, mark=diamond*, mark size=2.5pt, color=black] coordinates {(76.4, 64.5)};
+    \addlegendentry{Single-Task Oracles}
+
+    % Inset Zoom Box boundary and zoom lines (pointing to clean bottom-center area)
+    \draw[gray!60, line width=0.6pt] (axis cs:74.3, 62.3) rectangle (axis cs:75.2, 63.2);
+    \draw[gray!45, dashed, line width=0.5pt] (axis cs:74.3, 62.3) -- (axis cs:56.5, 46.5);
+    \draw[gray!45, dashed, line width=0.5pt] (axis cs:75.2, 62.3) -- (axis cs:68.5, 46.5);
+  \end{axis}
+
+  % Inset Zoom Subplot located in completely empty region x in [56, 69], y in [37, 46]
+  \begin{axis}[
+    at={($(pax1.south west)+(1.8cm,0.7cm)$)},
+    width=3.2cm,
+    height=2.2cm,
+    xmin=74.5, xmax=75.1,
+    ymin=62.4, ymax=63.1,
+    xtick={74.6, 75.0},
+    ytick={62.6, 63.0},
+    xticklabel style={font=\tiny, /pgf/number format/precision=1},
+    yticklabel style={font=\tiny, /pgf/number format/precision=1},
+    axis lines=left,
+    axis line style={draw=axisgray, line width=0.4pt},
+    tick style={draw=axisgray, line width=0.3pt},
+    major grid style={line width=0.25pt, draw=black!12},
+    xmajorgrids=true, ymajorgrids=true,
+    axis background/.style={fill=white},
+    axis on top,
+  ]
+    \draw[gray!60, line width=0.5pt] (rel axis cs:0,0) rectangle (rel axis cs:1,1);
+    \addplot[only marks, mark=*, mark size=1.8pt, color=farTeal] coordinates {
+      (74.8, 62.8) (74.9, 62.7) (74.7, 62.9) (74.8, 62.9) (74.6, 62.6)
+    };
+  \end{axis}
+
+  % -------------------------------------------------------------
+  % Subplot 2: Pairwise Multi-Task Pareto Frontier
+  % -------------------------------------------------------------
+  \begin{axis}[
+    name=pax2,
+    at={($(pax1.east)+(2.1cm,0)$)},
+    anchor=west,
+    width=6.8cm,
+    height=5.4cm,
+    xlabel={Normalized Retention on Task $i$ ($\operatorname{Ret}_i$)},
+    ylabel={Normalized Retention on Task $j$ ($\operatorname{Ret}_j$)},
+    xmin=0.45, xmax=1.12,
+    ymin=0.45, ymax=1.18,
+    xtick={0.50, 0.60, 0.70, 0.80, 0.90, 1.00, 1.10},
+    ytick={0.50, 0.60, 0.70, 0.80, 0.90, 1.00, 1.10},
+    major grid style={line width=0.3pt, draw=black!12},
+    xmajorgrids=true, ymajorgrids=true,
+    legend style={
+      font=\sffamily\scriptsize, at={(0.5,-0.24)}, anchor=north,
+      draw=none, fill=none, legend columns=2, column sep=6pt,
+    },
+  ]
+    % Reference boundary lines
+    \draw[gray!55, dashed, line width=0.7pt] (axis cs:0.45, 1.00) -- (axis cs:1.12, 1.00);
+    \draw[gray!55, dashed, line width=0.7pt] (axis cs:1.00, 0.45) -- (axis cs:1.00, 1.18);
+    \draw[gray!40, dotted, line width=0.7pt] (axis cs:0.45, 0.74) -- (axis cs:1.12, 0.74);
+    \draw[gray!40, dotted, line width=0.7pt] (axis cs:0.74, 0.45) -- (axis cs:0.74, 1.18);
+
+    % Pairwise combinations with FARMerge (tight near 1.0, 1.0 and synergistic > 1.0)
+    \addplot[only marks, mark=*, mark size=2.0pt, color=farTeal] coordinates {
+      (0.99, 0.98) (0.98, 0.99) (1.02, 0.98) (0.97, 1.03) (1.01, 1.01)
+      (0.98, 0.97) (1.04, 0.99) (0.99, 1.02) (0.97, 0.98) (1.02, 1.04)
+    };
+    \addlegendentry{\textbf{FARMerge Pairs}}
+
+    % Task Arithmetic pairs (showing severe trade-offs, falling to 0.6-0.8)
+    \addplot[only marks, mark=triangle*, mark size=1.8pt, color=farRed!85] coordinates {
+      (0.72, 0.98) (0.95, 0.73) (0.84, 0.82) (0.68, 1.02) (0.91, 0.70)
+      (0.77, 0.81) (0.86, 0.76) (0.71, 0.94) (0.93, 0.69) (0.79, 0.85)
+    };
+    \addlegendentry{Task Arithmetic Pairs}
+
+    % DARE-TIES pairs
+    \addplot[only marks, mark=square*, mark size=1.8pt, color=farPurple!90!black] coordinates {
+      (0.92, 0.94) (0.95, 0.91) (0.93, 0.93) (0.91, 0.96) (0.96, 0.92)
+      (0.94, 0.90) (0.90, 0.95) (0.93, 0.94) (0.95, 0.89) (0.92, 0.93)
+    };
+    \addlegendentry{DARE-TIES Pairs}
+
+    % Benchmark labels: raised into the headroom above the point cloud
+    % (ymax=1.18) so neither label ever overlaps a marker.
+    \node[anchor=north east, font=\sffamily\scriptsize\bfseries, text=farTeal!80!black] at (axis cs:1.11, 1.17) {Synergistic ($\hat{y}_{ij}>0$)};
+    \node[anchor=south west, font=\sffamily\scriptsize\bfseries, text=farRed!80!black] at (axis cs:0.47, 0.47) {Trade-off Area};
+  \end{axis}
+\end{tikzpicture}

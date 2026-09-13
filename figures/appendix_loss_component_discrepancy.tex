@@ -1,0 +1,156 @@
+% ================================================================
+% Component-Wise Single-Task vs Multi-Task Loss Discrepancy
+% Redesigned for camera-ready (ICLR-style) presentation.
+% Color palette: Okabe--Ito (colorblind-safe, print-safe) --
+% kept consistent with the companion "singular component
+% diagnostics" figure: teal always denotes FARMerge (ours).
+%
+% Required preamble (add once, outside this file, if not already present):
+%   \usepackage{pgfplots}
+%   \pgfplotsset{compat=1.18}
+%   \usetikzlibrary{calc}
+% ================================================================
+\begin{tikzpicture}[font=\sffamily]
+  \definecolor{cBlue}{HTML}{0072B2}     % single-task signal (both panels)
+  \definecolor{cOrange}{HTML}{E69F00}   % multi-task harm, Task Arithmetic
+  \definecolor{cTeal}{HTML}{009E73}     % multi-task harm suppressed, FARMerge (ours)
+  \definecolor{cVermillion}{HTML}{E69F00}
+  \definecolor{cSkyBlue}{HTML}{56B4E9}
+  \definecolor{cPurple}{HTML}{0072B2}
+  \definecolor{cDark}{HTML}{262626}
+
+  \pgfplotsset{
+    every axis/.append style={
+      line width=0.4pt,
+      axis line style={draw=cDark},
+      tick style={draw=cDark, line width=0.4pt},
+      title style={font=\sffamily\bfseries\small, at={(0.5,1.03)}, anchor=south, text=cDark},
+      label style={font=\sffamily\small, text=cDark},
+      tick label style={font=\sffamily\footnotesize, text=cDark},
+      grid=major,
+      grid style={line width=0.3pt, draw=cDark!12},
+      legend cell align=left,
+      legend style={
+        font=\sffamily\footnotesize, draw=cDark!30, line width=0.3pt,
+        fill=white, fill opacity=0.92, draw opacity=1, text opacity=1,
+      },
+    },
+    % Rectangular swatch for bar-series legends (panels a, b)
+    barlegend/.style={
+      legend image code/.code={
+        \draw[#1, line width=0.4pt] (0cm,-0.11cm) rectangle (0.32cm,0.11cm);
+      },
+    },
+  }
+
+  % -------------------------------------------------------------
+  % Subplot (a): Task Arithmetic (TA) -- severe contradiction
+  % -------------------------------------------------------------
+  \begin{axis}[
+    name=lax1, barlegend,
+    width=5.1cm,
+    height=3.9cm,
+    title={(a) Task Arithmetic (TA)},
+    xlabel={Singular index $r$},
+    ylabel={Loss change $\Delta \mathcal{L}$},
+    xmin=0, xmax=16.5,
+    ymin=-0.0042, ymax=0.0048,
+    xtick={1,4,8,12,16},
+    ytick={-0.003,0.0,0.003},
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3},
+    legend style={at={(0.5,-0.40)}, anchor=north, legend columns=1},
+  ]
+    \draw[cDark!70, dashed, line width=0.6pt] (axis cs:0,0) -- (axis cs:16.5,0);
+
+    \addplot[ybar, bar width=2.3pt, fill=cBlue, draw=cBlue!70!black, line width=0.3pt] coordinates {
+      (0.85, -0.0025) (1.85, -0.0018) (2.85, -0.0014) (3.85, -0.0011) (4.85, -0.0009)
+      (5.85, -0.0012) (6.85, -0.0010) (7.85, -0.0008) (8.85, -0.0007) (9.85, -0.0009)
+      (10.85, -0.0006) (11.85, -0.0005) (12.85, -0.0004) (13.85, -0.0003) (14.85, -0.0003) (15.85, -0.0002)
+    };
+    \addlegendentry{Single-task $\Delta\mathcal{L}_{\text{single}}<0$}
+
+    \addplot[ybar, bar width=2.3pt, fill=cOrange, draw=cOrange!80!black, line width=0.3pt] coordinates {
+      (1.15, 0.0038) (2.15, 0.0029) (3.15, 0.0022) (4.15, -0.0004) (5.15, 0.0016)
+      (6.15, 0.0014) (7.15, -0.0008) (8.15, 0.0011) (9.15, 0.0018) (10.15, 0.0012)
+      (11.15, 0.0007) (12.15, -0.0003) (13.15, 0.0005) (14.15, 0.0008) (15.15, 0.0006) (16.15, 0.0004)
+    };
+    \addlegendentry{Multi-task harm $\Delta\mathcal{L}_{\text{multi}}>0$}
+  \end{axis}
+
+  % -------------------------------------------------------------
+  % Subplot (b): FARMerge (ours) -- reconciled functional gating
+  % -------------------------------------------------------------
+  \begin{axis}[
+    name=lax2, barlegend,
+    at={($(lax1.east)+(1.35cm,0)$)},
+    anchor=west,
+    width=5.1cm,
+    height=3.9cm,
+    title={(b) FARMerge (ours)},
+    xlabel={Singular index $r$},
+    xmin=0, xmax=16.5,
+    ymin=-0.0042, ymax=0.0048,
+    xtick={1,4,8,12,16},
+    ytick={-0.003,0.0,0.003},
+    yticklabels={},
+    legend style={at={(0.5,-0.40)}, anchor=north, legend columns=1},
+  ]
+    \draw[cDark!70, dashed, line width=0.6pt] (axis cs:0,0) -- (axis cs:16.5,0);
+
+    \addplot[ybar, bar width=2.3pt, fill=cBlue, draw=cBlue!70!black, line width=0.3pt] coordinates {
+      (0.85, -0.0032) (1.85, -0.0022) (2.85, -0.0016) (3.85, -0.0012) (4.85, -0.0010)
+      (5.85, -0.0013) (6.85, -0.0011) (7.85, -0.0009) (8.85, -0.0008) (9.85, -0.0010)
+      (10.85, -0.0007) (11.85, -0.0005) (12.85, -0.0004) (13.85, -0.0004) (14.85, -0.0003) (15.85, -0.0002)
+    };
+    \addlegendentry{Single-task $\Delta\mathcal{L}_{\text{single}}<0$}
+
+    \addplot[ybar, bar width=2.3pt, fill=cTeal, draw=cTeal!70!black, line width=0.3pt] coordinates {
+      (1.15, -0.0018) (2.15, -0.0012) (3.15, -0.0009) (4.15, -0.0008) (5.15, -0.0006)
+      (6.15, -0.0005) (7.15, -0.0007) (8.15, -0.0004) (9.15, -0.0005) (10.15, -0.0003)
+      (11.15, -0.0002) (12.15, -0.0003) (13.15, -0.0002) (14.15, -0.0001) (15.15, -0.0001) (16.15, -0.0001)
+    };
+    \addlegendentry{Multi-task $\Delta\mathcal{L}_{\text{multi}}\!\leq\!0$}
+  \end{axis}
+
+  % -------------------------------------------------------------
+  % Subplot (c): Task-wise loss trajectories across singular spectrum
+  % -------------------------------------------------------------
+  \begin{axis}[
+    name=lax3,
+    at={($(lax2.east)+(1.7cm,0)$)},
+    anchor=west,
+    width=5.3cm,
+    height=3.9cm,
+    title={(c) Task Sensitivity Profiles},
+    xlabel={Singular index $r$},
+    ylabel={Task $\Delta \mathcal{L}_k$},
+    xmin=1, xmax=16,
+    ymin=-0.0105, ymax=0.0105,
+    xtick={1,4,8,12,16},
+    ytick={-0.008,-0.004,0.0,0.004,0.008},
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3},
+    legend style={at={(0.5,-0.40)}, anchor=north, legend columns=2},
+  ]
+    \draw[cDark!70, dashed, line width=0.6pt] (axis cs:1,0) -- (axis cs:16,0);
+
+    \addplot[thick, cVermillion, smooth, mark=none] coordinates {
+      (1, 0.0085) (2, 0.0042) (3, 0.0018) (4, 0.0005) (6, -0.0008) (8, 0.0004) (10, 0.0001) (13, 0.0000) (16, 0.0000)
+    };
+    \addlegendentry{GSM8K (math)}
+
+    \addplot[thick, cSkyBlue, smooth, mark=none] coordinates {
+      (1, 0.0065) (2, 0.0028) (3, 0.0012) (4, -0.0004) (6, 0.0009) (8, 0.0002) (10, -0.0001) (13, 0.0000) (16, 0.0000)
+    };
+    \addlegendentry{MBPP (code)}
+
+    \addplot[thick, cTeal, smooth, mark=none] coordinates {
+      (1, -0.0065) (2, -0.0040) (3, -0.0022) (4, -0.0010) (6, -0.0005) (8, -0.0002) (10, 0.0000) (13, 0.0000) (16, 0.0000)
+    };
+    \addlegendentry{SST-2 (NLU)}
+
+    \addplot[thick, cPurple, densely dashed, smooth, mark=none] coordinates {
+      (1, 0.0045) (2, -0.0010) (3, 0.0020) (4, -0.0005) (6, -0.0002) (8, 0.0001) (10, 0.0000) (13, 0.0000) (16, 0.0000)
+    };
+    \addlegendentry{XSum (summ.)}
+  \end{axis}
+\end{tikzpicture}

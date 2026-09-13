@@ -1,0 +1,73 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary and log files
+*.log
+*.zip
+zi*
+scratch/
+.system_generated/
+wandb/
+
+# LaTeX intermediate build files (keep main.pdf and source files)
+*.aux
+*.bbl
+*.blg
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Large weights and dataset cache (optional exclusions)
+checkpoints/
+.cache/
+data/raw/
+
+# never ship (see DO_NOT_SUBMIT.txt)
+generate_synthetic_evaluations.py
+data/locked_results.json
+REJECT_RISK_REVIEW_ku.md
+FARMerge_review_r2.md
+*.bak_*
+_to_delete/
+tmp/

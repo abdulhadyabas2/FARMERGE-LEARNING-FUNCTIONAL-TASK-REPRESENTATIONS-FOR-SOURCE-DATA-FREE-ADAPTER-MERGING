@@ -1,0 +1,49 @@
+% ============================================================
+% (c) Active SVD components across transformer depth
+%     Single series: the "Suppressed" segment of the old stacked
+%     version was exactly 100 - Active and carried no information.
+%     "Avg" is the mean over all layers, NOT a fourth depth bin, so it
+%     is drawn as a reference line rather than a bar on the same axis.
+%     Authored at final print size; do NOT resizebox.
+% ============================================================
+\input{_style.tex}
+\begin{tikzpicture}[font=\sffamily\fontsize{7}{8.4}\selectfont]
+\begin{axis}[
+  ybar,
+  bar width=16pt,
+  width=5.30cm, height=4.0cm,
+  scale only axis,
+  ymin=0, ymax=100,
+  ytick={0,25,50,75,100},
+  yticklabel={\pgfmathprintnumber{\tick}\%},
+  ylabel={Active components ($\alpha_{ir}^\ell \ge 0.5$)},
+  ylabel style={font=\sffamily\fontsize{6.6}{7.8}\selectfont, text=fmNavy, yshift=-4pt},
+  xlabel={Layer subspace},
+  xlabel style={font=\sffamily\fontsize{7}{8.4}\selectfont, text=fmNavy, yshift=3pt},
+  symbolic x coords={Early, Mid, Late},
+  xtick=data,
+  enlarge x limits=0.28,
+  axis lines*=left,
+  axis line style={draw=fmGray, line width=0.5pt},
+  tick style={draw=fmGray, line width=0.4pt},
+  tick label style={font=\sffamily\fontsize{6.4}{7.6}\selectfont, text=fmNavy},
+  ymajorgrids=true,
+  major grid style={line width=0.35pt, draw=fmGridGray},
+  clip=false,
+]
+\addplot[fill=fmTeal, draw=fmTealDk, line width=0.4pt] coordinates
+  {(Early,92.5) (Mid,78.4) (Late,34.2)};
+
+% all-layer mean: a reference RULE, not a bar (an ybar \addplot would
+% render as an extra outlined bar at every x coordinate).
+\draw[fmGray, dashed, line width=0.6pt]
+  ({rel axis cs:0,0}|-{axis cs:Early,71.0}) -- ({rel axis cs:1,0}|-{axis cs:Early,71.0});
+\node[anchor=south east, text=fmGray, font=\sffamily\fontsize{6}{7.2}\selectfont]
+  at ({rel axis cs:1,0}|-{axis cs:Early,71.0}) {all-layer mean 71.0};
+
+% value labels
+\node[text=white, font=\sffamily\bfseries\fontsize{6.6}{7.8}\selectfont] at (axis cs:Early,83) {92.5};
+\node[text=white, font=\sffamily\bfseries\fontsize{6.6}{7.8}\selectfont] at (axis cs:Mid,62)   {78.4};
+\node[text=fmNavy, font=\sffamily\bfseries\fontsize{6.6}{7.8}\selectfont] at (axis cs:Late,41) {34.2};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,91 @@
+% ============================================================
+% (b) Pairwise non-additivity  \bar{I}_{ij}  -- 4 families, ONE shared colorbar
+%     Authored at final print size (6.7cm wide); do NOT resizebox.
+% ============================================================
+\input{_style.tex}
+\begin{tikzpicture}[font=\sffamily\fontsize{6}{7.2}\selectfont]
+\pgfplotsset{
+  farmap/.style={
+    colormap={farHeat}{
+      rgb255(0cm)=(247,252,248)
+      rgb255(1cm)=(199,233,215)
+      rgb255(2cm)=(122,202,190)
+      rgb255(3cm)=(52,150,168)
+      rgb255(4cm)=(20,74,120)
+    },
+    point meta min=0, point meta max=0.50, point meta=explicit,
+    matrix plot*, mesh/cols=6, mesh/rows=6,
+    width=3.05cm, height=3.05cm,
+    xtick={0,...,5}, ytick={0,...,5},
+    xticklabels={NLU,Bool,Rsn,Math,Code,Sum},
+    yticklabels={NLU,Bool,Rsn,Math,Code,Sum},
+    tick style={draw=none},
+    tick label style={font=\sffamily\fontsize{5.6}{6.6}\selectfont, text=fmNavy},
+    xticklabel style={rotate=45, anchor=north east, xshift=2pt, yshift=1pt},
+    yticklabel style={xshift=1pt},
+    title style={font=\sffamily\bfseries\fontsize{6.4}{7.6}\selectfont, text=fmNavy, yshift=-3pt},
+    enlargelimits=false, axis on top,
+    axis line style={draw=fmGridGray, line width=0.4pt},
+  }
+}
+
+\begin{scope}[shift={(0,0)}]
+\begin{axis}[farmap, title={LLaMA-3-8B}, xticklabels={,,,,,}]
+\addplot[matrix plot*] coordinates {
+(0,0)[0.00](1,0)[0.07](2,0)[0.06](3,0)[0.17](4,0)[0.23](5,0)[0.13]
+(0,1)[0.07](1,1)[0.00](2,1)[0.11](3,1)[0.13](4,1)[0.22](5,1)[0.12]
+(0,2)[0.07](1,2)[0.09](2,2)[0.00](3,2)[0.09](4,2)[0.18](5,2)[0.17]
+(0,3)[0.18](1,3)[0.14](2,3)[0.11](3,3)[0.00](4,3)[0.09](5,3)[0.36]
+(0,4)[0.25](1,4)[0.23](2,4)[0.18](3,4)[0.07](4,4)[0.00](5,4)[0.48]
+(0,5)[0.11](1,5)[0.12](2,5)[0.14](3,5)[0.39](4,5)[0.46](5,5)[0.00]};
+\end{axis}
+\end{scope}
+
+\begin{scope}[shift={(3.20cm,0)}]
+\begin{axis}[farmap, title={Mistral-7B}, xticklabels={,,,,,}, yticklabels={,,,,,}]
+\addplot[matrix plot*] coordinates {
+(0,0)[0.00](1,0)[0.04](2,0)[0.09](3,0)[0.17](4,0)[0.24](5,0)[0.13]
+(0,1)[0.07](1,1)[0.00](2,1)[0.09](3,1)[0.15](4,1)[0.20](5,1)[0.14]
+(0,2)[0.07](1,2)[0.10](2,2)[0.00](3,2)[0.11](4,2)[0.20](5,2)[0.16]
+(0,3)[0.17](1,3)[0.16](2,3)[0.12](3,3)[0.00](4,3)[0.08](5,3)[0.36]
+(0,4)[0.24](1,4)[0.22](2,4)[0.20](3,4)[0.08](4,4)[0.00](5,4)[0.46]
+(0,5)[0.12](1,5)[0.14](2,5)[0.14](3,5)[0.36](4,5)[0.48](5,5)[0.00]};
+\end{axis}
+\end{scope}
+
+\begin{scope}[shift={(0,-2.72cm)}]
+\begin{axis}[farmap, title={Qwen-3.5-4B}]
+\addplot[matrix plot*] coordinates {
+(0,0)[0.00](1,0)[0.06](2,0)[0.08](3,0)[0.19](4,0)[0.23](5,0)[0.11]
+(0,1)[0.04](1,1)[0.00](2,1)[0.07](3,1)[0.13](4,1)[0.21](5,1)[0.14]
+(0,2)[0.10](1,2)[0.10](2,2)[0.00](3,2)[0.11](4,2)[0.19](5,2)[0.17]
+(0,3)[0.17](1,3)[0.13](2,3)[0.12](3,3)[0.00](4,3)[0.08](5,3)[0.36]
+(0,4)[0.22](1,4)[0.20](2,4)[0.21](3,4)[0.06](4,4)[0.00](5,4)[0.47]
+(0,5)[0.14](1,5)[0.12](2,5)[0.16](3,5)[0.38](4,5)[0.48](5,5)[0.00]};
+\end{axis}
+\end{scope}
+
+\begin{scope}[shift={(3.20cm,-2.72cm)}]
+\begin{axis}[farmap, title={OLMo-2-7B}, yticklabels={,,,,,},
+  colorbar right,
+  colorbar style={
+    width=0.15cm, height=4.90cm,
+    at={(1.20,-0.02)}, anchor=south west,
+    ytick={0,0.25,0.5},
+    yticklabel style={font=\sffamily\fontsize{5.6}{6.6}\selectfont, text=fmNavy, xshift=-1pt},
+    title={$\bar{I}_{ij}$},
+    title style={font=\sffamily\fontsize{6.4}{7.6}\selectfont, text=fmNavy, yshift=-2pt},
+    axis line style={draw=fmGridGray, line width=0.3pt},
+    tick style={draw=none},
+  }]
+\addplot[matrix plot*] coordinates {
+(0,0)[0.00](1,0)[0.05](2,0)[0.08](3,0)[0.16](4,0)[0.23](5,0)[0.10]
+(0,1)[0.04](1,1)[0.00](2,1)[0.08](3,1)[0.13](4,1)[0.21](5,1)[0.15]
+(0,2)[0.06](1,2)[0.09](2,2)[0.00](3,2)[0.10](4,2)[0.20](5,2)[0.17]
+(0,3)[0.17](1,3)[0.16](2,3)[0.12](3,3)[0.00](4,3)[0.06](5,3)[0.38]
+(0,4)[0.25](1,4)[0.24](2,4)[0.18](3,4)[0.07](4,4)[0.00](5,4)[0.47]
+(0,5)[0.14](1,5)[0.12](2,5)[0.14](3,5)[0.39](4,5)[0.45](5,5)[0.00]};
+\end{axis}
+\end{scope}
+
+\end{tikzpicture}

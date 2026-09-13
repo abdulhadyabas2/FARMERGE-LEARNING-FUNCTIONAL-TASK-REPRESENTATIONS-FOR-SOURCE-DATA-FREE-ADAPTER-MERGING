@@ -1,0 +1,143 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{xcolor}
+\usetikzlibrary{shapes.geometric,positioning}
+
+% Original FARMerge reporting template. Coordinates are deliberately schematic:
+% replace the point definitions below with verified profiler/evaluator outputs.
+\definecolor{fmInk}{HTML}{24334A}
+\definecolor{fmBlue}{HTML}{3C78B5}
+\definecolor{fmOrange}{HTML}{D97706}
+\definecolor{fmGrid}{HTML}{D9E2EF}
+\definecolor{fmFloor}{HTML}{F5F8FC}
+\definecolor{fmGray}{HTML}{AEB8C5}
+\definecolor{fmGrayEdge}{HTML}{6E7B8E}
+\definecolor{fmWarn}{HTML}{A24D45}
+\definecolor{fmWarnBg}{HTML}{FAEFED}
+
+\begin{document}
+\begin{tikzpicture}[
+  x={(0.82cm,-0.11cm)},
+  y={(0.42cm,0.22cm)},
+  z={(0cm,0.78cm)},
+  font=\sffamily\scriptsize,
+  line cap=round,
+  line join=round,
+  grid/.style={draw=fmGrid, densely dashed, line width=0.45pt},
+  frame/.style={draw=fmInk!55, line width=0.8pt},
+  stem/.style={densely dotted, line width=1.0pt},
+  leader/.style={draw=fmGrayEdge!75,line width=0.55pt},
+  farpoint/.style={star,star points=5,star point ratio=2.1,
+    minimum size=7.5mm,inner sep=0pt,fill=fmOrange,draw=white,line width=0.75pt},
+  basepoint/.style={circle,minimum size=4.7mm,inner sep=0pt,
+    fill=fmGray,draw=fmGrayEdge,line width=0.8pt},
+  footprint/.style={ellipse,minimum width=9mm,minimum height=3.2mm,
+    inner sep=0pt,fill=fmOrange!8,draw=fmOrange!65,densely dashed,line width=0.55pt},
+  pointlabel/.style={font=\sffamily\scriptsize\bfseries,text=fmOrange!90!black,
+    fill=white,fill opacity=0.86,text opacity=1,rounded corners=1pt,inner sep=1.4pt,
+    align=center},
+  baselabel/.style={font=\sffamily\tiny\itshape,text=fmInk!82,
+    fill=white,fill opacity=0.84,text opacity=1,rounded corners=1pt,inner sep=1.2pt}
+]
+
+% Plot volume and light guide grid.
+\fill[fmFloor] (0,0,0) -- (10,0,0) -- (10,8,0) -- (0,8,0) -- cycle;
+\foreach \xx in {0,2,4,6,8,10} {
+  \draw[grid] (\xx,0,0) -- (\xx,8,0);
+  \draw[grid] (\xx,8,0) -- (\xx,8,6);
+}
+\foreach \yy in {0,2,4,6,8} {
+  \draw[grid] (0,\yy,0) -- (10,\yy,0);
+  \draw[grid] (0,\yy,0) -- (0,\yy,6);
+}
+\foreach \zz in {2,4,6} {
+  \draw[grid] (0,8,\zz) -- (10,8,\zz);
+  \draw[grid] (0,0,\zz) -- (0,8,\zz);
+}
+\draw[frame] (0,0,0) -- (10,0,0) -- (10,8,0) -- (0,8,0) -- cycle;
+\draw[frame] (0,8,0) -- (0,8,6) -- (10,8,6) -- (10,8,0);
+\draw[frame] (0,0,0) -- (0,0,6) -- (0,8,6);
+\draw[frame] (10,8,6) -- (10,8,0);
+
+% FARMerge K sweep. The locations below are layout coordinates only.
+\foreach \x/\y/\z/\name in {
+  1.3/1.2/3.55/{K=2},
+  3.5/2.3/4.05/{K=4},
+  6.2/4.0/4.62/{K=8},
+  8.5/6.0/5.05/{K=12}
+} {
+  \node[footprint] at (\x,\y,0) {};
+  \draw[stem,draw=fmOrange!75] (\x,\y,0) -- (\x,\y,\z);
+  \node[farpoint] at (\x,\y,\z) {};
+  \node[pointlabel,anchor=south west] at (\x,\y,\z+0.30) {\name\\[-1pt]TBD};
+}
+
+% Baseline locations are schematic and intentionally staggered to prevent
+% projected markers and labels from colliding. All share the planned K=12 audit.
+\coordinate (uniform) at (8.70,0.80,2.20);
+\coordinate (ties)    at (8.40,2.10,3.10);
+\coordinate (dare)    at (8.90,3.10,2.40);
+\coordinate (ct)      at (8.40,4.60,3.90);
+\coordinate (tada)    at (9.00,5.70,3.25);
+
+\node[ellipse,minimum width=7mm,minimum height=2.6mm,inner sep=0pt,
+  fill=fmGray!10,draw=fmGrayEdge!55,densely dashed,line width=0.5pt] at (8.70,0.80,0) {};
+\node[ellipse,minimum width=7mm,minimum height=2.6mm,inner sep=0pt,
+  fill=fmGray!10,draw=fmGrayEdge!55,densely dashed,line width=0.5pt] at (8.40,2.10,0) {};
+\node[ellipse,minimum width=7mm,minimum height=2.6mm,inner sep=0pt,
+  fill=fmGray!10,draw=fmGrayEdge!55,densely dashed,line width=0.5pt] at (8.90,3.10,0) {};
+\node[ellipse,minimum width=7mm,minimum height=2.6mm,inner sep=0pt,
+  fill=fmGray!10,draw=fmGrayEdge!55,densely dashed,line width=0.5pt] at (8.40,4.60,0) {};
+\node[ellipse,minimum width=7mm,minimum height=2.6mm,inner sep=0pt,
+  fill=fmGray!10,draw=fmGrayEdge!55,densely dashed,line width=0.5pt] at (9.00,5.70,0) {};
+\draw[stem,draw=fmGrayEdge!70] (8.70,0.80,0) -- (uniform);
+\draw[stem,draw=fmGrayEdge!70] (8.40,2.10,0) -- (ties);
+\draw[stem,draw=fmGrayEdge!70] (8.90,3.10,0) -- (dare);
+\draw[stem,draw=fmGrayEdge!70] (8.40,4.60,0) -- (ct);
+\draw[stem,draw=fmGrayEdge!70] (9.00,5.70,0) -- (tada);
+\node[basepoint] at (uniform) {};
+\node[basepoint] at (ties) {};
+\node[basepoint] at (dare) {};
+\node[basepoint] at (ct) {};
+\node[basepoint] at (tada) {};
+
+% Short leader lines provide a clear one-to-one label assignment.
+\draw[leader] (uniform) -- (8.18,0.42,2.28);
+\node[baselabel,anchor=east] at (8.18,0.42,2.28) {Uniform Avg. (TBD)};
+\draw[leader] (ties) -- (7.45,1.70,3.28);
+\node[baselabel,anchor=east] at (7.45,1.70,3.28) {TIES-Merging (TBD)};
+\draw[leader] (dare) -- (9.40,3.42,2.55);
+\node[baselabel,anchor=west] at (9.40,3.42,2.55) {DARE--TIES (TBD)};
+\draw[leader] (ct) -- (7.80,4.12,4.08);
+\node[baselabel,anchor=east] at (7.80,4.12,4.08) {CT-Merging (TBD)};
+\draw[leader] (tada) -- (9.10,5.80,4.20);
+\node[baselabel,anchor=east] at (9.10,5.80,4.20) {TaDA-inspired (TBD)};
+
+% Legend and verification notice.
+\node[farpoint,minimum size=5.8mm] (legend-star) at (0.15,1.05,6.55) {};
+\node[anchor=west,font=\sffamily\scriptsize\bfseries,text=fmInk]
+  at (0.58,1.05,6.55) {FARMerge ($K$ sweep)};
+\node[basepoint,minimum size=3.8mm] (legend-circle) at (0.15,1.05,6.02) {};
+\node[anchor=west,font=\sffamily\scriptsize,text=fmInk]
+  at (0.58,1.05,6.02) {Baselines ($K=12$; jittered)};
+
+\node[draw=fmWarn!65,fill=fmWarnBg,rounded corners=2pt,line width=0.7pt,
+  text=fmWarn,font=\sffamily\scriptsize\bfseries,align=center,inner xsep=5pt,inner ysep=2.5pt]
+  at (6.1,6.65,6.78)
+  {SCHEMATIC REPORTING LAYOUT\\verified coordinates pending};
+
+% Axis settings and labels. Only K values are design settings; measured axes are TBD.
+\foreach \x/\lab in {1.3/{2},3.5/{4},6.2/{8},8.5/{12}} {
+  \draw[frame] (\x,0,0) -- (\x,0,-0.12);
+  \node[font=\sffamily\tiny,text=fmInk,anchor=north] at (\x,0,-0.16) {\lab};
+}
+\path (0,0,0) -- (10,0,0)
+  node[midway,below=14pt,sloped,font=\sffamily\small\bfseries,text=fmInk]
+  {Merged adapters $K$};
+\path (10,0,0) -- (10,8,0)
+  node[midway,below=15pt,sloped,font=\sffamily\small\bfseries,text=fmInk]
+  {Merge latency (measured; TBD)};
+\node[rotate=90,font=\sffamily\small\bfseries,text=fmInk,anchor=south]
+  at (10.55,8,3.0) {Oracle retention (measured; TBD)};
+
+\end{tikzpicture}
+\end{document}

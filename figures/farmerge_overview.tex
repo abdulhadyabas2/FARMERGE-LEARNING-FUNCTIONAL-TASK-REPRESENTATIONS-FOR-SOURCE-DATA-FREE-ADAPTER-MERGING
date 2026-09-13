@@ -1,0 +1,737 @@
+% FARMerge Overview: Publication-grade TikZ Vector Architecture Diagram
+% Academic Conference Palette Inspired by Top-Tier ML/CV Architectures (JEPA/CVPR/NeurIPS)
+
+% Base Neutral Dark & Light
+\definecolor{fmDark}{HTML}{1A2B3C}
+\definecolor{fmNavy}{HTML}{1E3A5F}
+\definecolor{fmGrayLight}{HTML}{F8FAFC}
+\definecolor{fmGrayBorder}{HTML}{CBD5E1}
+\definecolor{fmGrayText}{HTML}{5B6E84}
+
+% Academic Slate Blue (Context Encoder / MLP Projectors / Main Architecture)
+\definecolor{fmBlue}{HTML}{2E6DA4}
+\definecolor{fmBlueLight}{HTML}{E8F2FA}
+\definecolor{fmBlueBorder}{HTML}{89BCE6}
+\definecolor{fmBlueAccent}{HTML}{4A8CC7}
+
+% Academic 4-Domain Palette (exact match to B1, B2, B3, B4 multi-scale target blocks)
+% Domain 1: Factual (Soft Aqua / Seafoam - matching B3)
+\definecolor{fmTealBg}{HTML}{E6F7F5}
+\definecolor{fmTealEdge}{HTML}{38A89D}
+\definecolor{fmTealText}{HTML}{0D635B}
+
+% Domain 2: Reasoning (Soft Lavender / Periwinkle - matching B2)
+\definecolor{fmPurpleBg}{HTML}{EFEFFC}
+\definecolor{fmPurpleEdge}{HTML}{7E7ED2}
+\definecolor{fmPurpleText}{HTML}{3B3B8A}
+
+% Domain 3: Math (Soft Apricot / Warm Coral - matching B1)
+\definecolor{fmOrangeBg}{HTML}{FDF0E6}
+\definecolor{fmOrangeEdge}{HTML}{E5823D}
+\definecolor{fmOrangeText}{HTML}{9E4306}
+
+% Domain 4: Code (Soft Butter / Warm Ochre - matching B4)
+\definecolor{fmGreenBg}{HTML}{FDF7E6}
+\definecolor{fmGreenEdge}{HTML}{D8A62B}
+\definecolor{fmGreenText}{HTML}{7D5B06}
+
+% Academic Mint / Sage Green (Target Encoder / Probing / Functional Features)
+\definecolor{fmTealDark}{HTML}{226B5C}
+
+% Residual / signature pathway: one dedicated hue, distinct from the green used
+% for retention/retained and the orange used for interference/marginal.
+\definecolor{fmSig}{HTML}{6C4BA6}
+\definecolor{fmSigDark}{HTML}{4E3480}
+\definecolor{fmSigLight}{HTML}{F1EDF9}
+% depth l=1 (l=L keeps fmSig above); raspberry, clear of the rose used for the
+% meta-training pill and of the blue used for the encoder / low-rank update
+\definecolor{fmSigB}{HTML}{C2417F}
+\definecolor{fmSigBDark}{HTML}{97285E}
+\definecolor{fmSigBLight}{HTML}{FBEEF5}
+\definecolor{fmTealLight}{HTML}{EBF6F3}
+\definecolor{fmTealBorder}{HTML}{8ED1C4}
+\definecolor{fmTeal}{HTML}{278672}
+\definecolor{fmGreenDark}{HTML}{1C6646}
+\definecolor{fmGreen}{HTML}{237D56}
+
+% Academic Terracotta / Warm Bronze (Novel Core / Interaction / Component Gating)
+\definecolor{fmOrange}{HTML}{D46B2C}
+\definecolor{fmOrangeDark}{HTML}{B8531A}
+\definecolor{fmOrangeLight}{HTML}{FDF5EF}
+\definecolor{fmOrangeBorder}{HTML}{F0B286}
+\definecolor{fmOrangeContainer}{HTML}{FAF6F2}
+
+% Academic Soft Rose / Coral (Losses, Meta-Supervision, Novel Badges)
+\definecolor{fmRed}{HTML}{C83E54}
+\definecolor{fmRedDark}{HTML}{9E2538}
+\definecolor{fmRoseBg}{HTML}{FCECEF}
+\definecolor{fmRoseBorder}{HTML}{F0A2B0}
+
+% Colorblind-safe Gating Components
+\definecolor{fmRetainedFill}{HTML}{2A9D6A}
+\definecolor{fmRetainedBorder}{HTML}{1B6B46}
+\definecolor{fmMarginalFill}{HTML}{E89B35}
+\definecolor{fmMarginalBorder}{HTML}{AC6814}
+\definecolor{fmSuppressedFill}{HTML}{F1F5F9}
+\definecolor{fmSuppressedBorder}{HTML}{94A3B8}
+
+% Frozen (ice) vs adapted column treatment in Stage 2
+\definecolor{fmIceFill}{HTML}{EFF4FA}
+\definecolor{fmIceBorder}{HTML}{AFC5DC}
+\definecolor{fmIce}{HTML}{4E82B4}
+\definecolor{fmIceText}{HTML}{45607C}
+\definecolor{fmAdaptFill}{HTML}{F0F8F4}
+\definecolor{fmAdaptBorder}{HTML}{9CCFBB}
+
+% Academic Section Ribbon / Banner (Soft Sky Blue matching (a)/(b) section headers)
+\definecolor{fmBannerBg}{HTML}{D2ECF7}
+\definecolor{fmBannerBorder}{HTML}{66B8DC}
+\definecolor{fmBannerText}{HTML}{0D435C}
+
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily,
+  stageBox/.style={
+    draw=fmNavy!80, fill=white, rounded corners=7pt, line width=1.1pt
+  },
+  coreBox/.style={
+    draw=fmOrangeDark, fill=fmOrangeContainer, rounded corners=8pt, line width=1.3pt
+  },
+  innerCard/.style={
+    draw=fmGrayBorder, fill=white, rounded corners=5pt, line width=0.8pt
+  },
+  descPillTeal/.style={
+    draw=fmTealDark!90, fill=fmTealLight, rounded corners=4.5pt, line width=0.85pt, align=center,
+    font=\sffamily\bfseries\fontsize{10}{12.5}\selectfont, text=fmTealDark, inner ysep=3.5pt, inner xsep=5pt
+  },
+  descPillOrange/.style={
+    draw=fmOrangeDark!90, fill=fmOrangeLight, rounded corners=4.5pt, line width=0.85pt, align=center,
+    font=\sffamily\bfseries\fontsize{10}{12.5}\selectfont, text=fmOrangeDark, inner ysep=3.5pt, inner xsep=5pt
+  },
+  descPillBlue/.style={
+    draw=fmBlue!90, fill=fmBlueLight, rounded corners=4.5pt, line width=0.85pt, align=center,
+    font=\sffamily\bfseries\fontsize{10}{12.5}\selectfont, text=fmNavy, inner ysep=3.5pt, inner xsep=5pt
+  },
+  snowflake/.pic={
+    \foreach \a in {0,60,120,180,240,300}{
+      \draw[fmIce, line width=0.60pt, line cap=round] (0,0) -- (\a:0.125);
+      \draw[fmIce, line width=0.48pt, line cap=round] (\a:0.076) -- ++(\a+42:0.050);
+      \draw[fmIce, line width=0.48pt, line cap=round] (\a:0.076) -- ++(\a-42:0.050);
+    }
+  },
+  stepCircleNavy/.style={
+    circle, fill=fmNavy, text=white, font=\sffamily\bfseries\fontsize{13}{15}\selectfont,
+    inner sep=0pt, minimum size=7.2mm, align=center
+  },
+  stepCircleOrange/.style={
+    circle, fill=fmOrange, text=white, font=\sffamily\bfseries\fontsize{13}{15}\selectfont,
+    inner sep=0pt, minimum size=7.2mm, align=center
+  },
+  pipelineArrow/.style={
+    ->, line width=2.0pt, draw=fmNavy, >={Stealth[length=3.2mm, width=2.5mm]}
+  },
+  coreArrow/.style={
+    ->, line width=2.0pt, draw=fmOrangeDark, >={Stealth[length=3.2mm, width=2.5mm]}
+  }
+]
+
+% =========================================================================
+% TOP BANNER AREA (Y = 19.10 to 20.80)
+% =========================================================================
+
+
+% Meta-Training Pill at Top Right
+\node[anchor=east, draw=fmRed, fill=fmRoseBg, rounded corners=6pt, line width=1.0pt,
+      inner xsep=10pt, inner ysep=4.5pt, font=\sffamily\fontsize{11}{13.5}\selectfont] (metaTrain) at (22.70, 19.52) {
+  \textbf{\color{fmRedDark} ONE-TIME META-TRAINING} \;\textcolor{fmRed!60}{$\cdot$}\; \textcolor{fmDark}{\textbf{semantically disjoint dev bank}}
+};
+
+% Clean dashed arrow pointing down into Stage 3 Set Encoder with large, legible math
+\draw[->, dashed, line width=1.2pt, draw=fmRed] (19.25, 19.18) -- (19.25, 18.05);
+\node[anchor=west, font=\sffamily\fontsize{11}{13.5}\selectfont\bfseries, text=fmOrangeDark] at (19.42, 18.62) {Supervises $\boldsymbol{g_\phi}$ \& $\boldsymbol{G_{\boldsymbol{\omega}}}$};
+
+
+% =========================================================================
+% ROW 1: PHASE A - PROBING & SIGNATURE EXTRACTION (Y = 10.95 to 18.05)
+% =========================================================================
+% PHASE A label, styled to pair with the PHASE B ribbon below. It is a
+% left-aligned chip rather than a full-width band because the PHASE B ribbon
+% doubles as the connector carrying the task embeddings, and because a second
+% full-width band here would collide with the meta-training pill and its
+% supervision arrow at the top right.
+\draw[draw=fmBannerBorder, fill=fmBannerBg, rounded corners=5pt, line width=0.95pt]
+  (0.30, 18.18) rectangle (13.05, 18.95);
+\node[anchor=west, font=\sffamily\fontsize{11.5}{14}\selectfont\bfseries, text=fmBannerText]
+  at (0.62, 18.565) {\textcolor{fmTealDark}{PHASE A:} Functional Probing \& Representation Extraction};
+
+
+% -------------------------------------------------------------------------
+% STAGE 1: INPUTS (X = 0.30 to 7.30, Y = 10.95 to 18.05)
+% -------------------------------------------------------------------------
+\draw[stageBox] (0.30, 10.95) rectangle (7.30, 18.05);
+
+% Header
+\node[stepCircleNavy] at (0.75, 17.60) {1};
+\node[anchor=west, font=\sffamily\bfseries\fontsize{13.5}{16}\selectfont, text=fmNavy] at (1.25, 17.60) {Inputs};
+\node[anchor=east, fill=fmNavy!8, draw=fmNavy!20, rounded corners=3pt,
+      font=\sffamily\bfseries\fontsize{10}{12}\selectfont, text=fmNavy,
+      inner xsep=5pt, inner ysep=2pt] at (7.05, 17.60) {Probes \& Adapters};
+
+% -------------------------------------------------------------------------
+% SUBSECTION 1A: GENERIC PROBES
+% -------------------------------------------------------------------------
+\node[anchor=west, font=\sffamily\bfseries\fontsize{10.5}{12}\selectfont, text=fmNavy] at (0.72, 17.10) {
+  Generic Probes ($N\!=\!64$)
+};
+\node[anchor=west, font=\sffamily\fontsize{10}{12}\selectfont, text=fmGrayText] at (0.72, 16.75) {
+  4 domains $\times$ 16 prompts each
+};
+
+% 4 Domain Cards (2x2 Grid)
+\draw[draw=fmTealEdge, fill=fmTealBg, rounded corners=3.5pt, line width=0.8pt] (0.55, 15.75) rectangle (3.65, 16.45);
+\draw[fill=white, draw=fmTealText!60, rounded corners=1.2pt, line width=0.55pt] (0.72, 15.88) rectangle (1.02, 16.32);
+\draw[line width=0.5pt, draw=fmTealText!60] (0.78, 16.22) -- (0.96, 16.22);
+\draw[line width=0.5pt, draw=fmTealText!60] (0.78, 16.14) -- (0.96, 16.14);
+\draw[line width=0.5pt, draw=fmTealText!60] (0.78, 16.06) -- (0.90, 16.06);
+\node[anchor=west, font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmTealText] at (1.10, 16.10) {Factual};
+\node[anchor=east, fill=white, draw=fmTealEdge!80, rounded corners=2pt,
+      font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmTealText,
+      inner xsep=2.5pt, inner ysep=1.2pt] at (3.52, 16.10) {16};
+
+\draw[draw=fmPurpleEdge, fill=fmPurpleBg, rounded corners=3.5pt, line width=0.8pt] (3.85, 15.75) rectangle (7.05, 16.45);
+\draw[fill=white, draw=fmPurpleText!60, rounded corners=1.2pt, line width=0.55pt] (4.02, 15.88) rectangle (4.32, 16.32);
+\node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmPurpleText] at (4.17, 16.10) {$\models$};
+\node[anchor=west, font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmPurpleText] at (4.40, 16.10) {Reasoning};
+\node[anchor=east, fill=white, draw=fmPurpleEdge!80, rounded corners=2pt,
+      font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmPurpleText,
+      inner xsep=2.5pt, inner ysep=1.2pt] at (6.92, 16.10) {16};
+
+\draw[draw=fmGreenEdge, fill=fmGreenBg, rounded corners=3.5pt, line width=0.8pt] (0.55, 14.95) rectangle (3.65, 15.65);
+\draw[fill=white, draw=fmGreenText!60, rounded corners=1.2pt, line width=0.55pt] (0.72, 15.08) rectangle (1.02, 15.52);
+\node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmGreenText] at (0.87, 15.30) {$\Sigma$};
+\node[anchor=west, font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmGreenText] at (1.10, 15.30) {Math};
+\node[anchor=east, fill=white, draw=fmGreenEdge!80, rounded corners=2pt,
+      font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmGreenText,
+      inner xsep=2.5pt, inner ysep=1.2pt] at (3.52, 15.30) {16};
+
+\draw[draw=fmOrangeEdge, fill=fmOrangeBg, rounded corners=3.5pt, line width=0.8pt] (3.85, 14.95) rectangle (7.05, 15.65);
+\draw[fill=white, draw=fmOrangeText!60, rounded corners=1.2pt, line width=0.55pt] (4.02, 15.08) rectangle (4.32, 15.52);
+\node[font=\ttfamily\fontsize{10}{12}\selectfont\bfseries, text=fmOrangeText] at (4.17, 15.30) {</>};
+\node[anchor=west, font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmOrangeText] at (4.40, 15.30) {Code};
+\node[anchor=east, fill=white, draw=fmOrangeEdge!80, rounded corners=2pt,
+      font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmOrangeText,
+      inner xsep=2.5pt, inner ysep=1.2pt] at (6.92, 15.30) {16};
+
+% -------------------------------------------------------------------------
+% SUBSECTION 1B: K LORA ADAPTERS (HEATMAP MATRIX FACTORIZATION)
+% -------------------------------------------------------------------------
+% Stacked back cards (representing K adapters)
+\draw[draw=fmNavy!18, fill=fmGrayLight, rounded corners=3.5pt] (0.90, 11.55) rectangle (6.65, 14.45);
+\draw[draw=fmNavy!32, fill=fmGrayLight, rounded corners=3.5pt] (0.73, 11.35) rectangle (6.82, 14.25);
+
+% Front card
+\draw[innerCard, draw=fmNavy!85, fill=white, rounded corners=4.5pt, line width=0.9pt] (0.55, 11.15) rectangle (7.05, 14.05);
+
+% Header: Clear title and clean adapter badge on right
+\node[anchor=west, font=\sffamily\bfseries\fontsize{11}{13}\selectfont, text=fmNavy] at (0.72, 13.78) {
+  LoRA Adapter $i$
+};
+\node[anchor=east, fill=fmNavy!7, draw=fmNavy!20, rounded corners=2.5pt,
+      font=\sffamily\bfseries\fontsize{10}{12}\selectfont, text=fmNavy,
+      inner xsep=5pt, inner ysep=1.8pt] at (6.92, 13.78) {$i \in \{1,\dots,K\}$};
+
+% Separator line
+\draw[draw=fmGrayBorder!50, line width=0.45pt] (0.72, 13.50) -- (6.90, 13.50);
+
+% --- Visual LoRA Factor Heatmap Representation ---
+% 1. Dashed Box around LoRA Factors (B_i x A_i)
+\draw[draw=fmNavy!45, dashed, rounded corners=3.5pt, fill=fmGrayLight!40, line width=0.65pt] 
+  (0.70, 11.22) rectangle (3.82, 13.00);
+\node[anchor=south, font=\sffamily\bfseries\fontsize{10}{12}\selectfont, text=fmNavy] at (2.26, 13.08) {LoRA Factors};
+
+% Matrix B_i (tall: 2 cols x 5 rows)
+\node[font=\sffamily\bfseries\fontsize{10}{12}\selectfont, text=fmOrangeDark] at (1.18, 12.82) {$B_i$};
+\begin{scope}[shift={(0.96, 11.68)}]
+  \foreach \r in {0,...,4} {
+    \foreach \c in {0,1} {
+      \draw[draw=fmOrangeDark!70, fill=fmOrangeLight, line width=0.3pt] (\c*0.22, \r*0.20) rectangle ++(0.22, 0.20);
+    }
+  }
+  \fill[fmOrangeDark!80] (0.00, 0.20) rectangle ++(0.22, 0.20);
+  \fill[fmOrange!60] (0.22, 0.60) rectangle ++(0.22, 0.20);
+  \fill[fmOrangeDark!90] (0.00, 0.80) rectangle ++(0.22, 0.20);
+\end{scope}
+\node[font=\sffamily\fontsize{10}{12}\selectfont, text=fmGrayText] at (1.38, 11.44) {$d_{\mathrm{out}}\!\times\! r$};
+
+% Multiplication Sign
+\node[font=\sffamily\bfseries\fontsize{10}{12}\selectfont, text=fmNavy!70] at (1.75, 12.18) {$\times$};
+
+% Matrix A_i (wide: 5 cols x 2 rows)
+\node[font=\sffamily\bfseries\fontsize{10}{12}\selectfont, text=fmTealDark] at (2.65, 12.72) {$A_i$};
+\begin{scope}[shift={(2.10, 11.98)}]
+  \foreach \r in {0,1} {
+    \foreach \c in {0,...,4} {
+      \draw[draw=fmTealDark!70, fill=fmTealLight, line width=0.3pt] (\c*0.22, \r*0.20) rectangle ++(0.22, 0.20);
+    }
+  }
+  \fill[fmTealDark!80] (0.44, 0.20) rectangle ++(0.22, 0.20);
+  \fill[fmTeal!60] (0.88, 0.00) rectangle ++(0.22, 0.20);
+  \fill[fmTealDark!90] (0.00, 0.00) rectangle ++(0.22, 0.20);
+\end{scope}
+\node[font=\sffamily\fontsize{10}{12}\selectfont, text=fmGrayText] at (2.65, 11.78) {$r \!\times\! d_{\mathrm{in}}$};
+
+% Transition Arrow from factors to product
+\draw[->, line width=1.1pt, draw=fmNavy!70] (3.92, 12.18) -- (4.38, 12.18);
+% PEFT runtime scaling eta_i = alpha/r is applied when the product is formed (Sec. 3.3)
+\node[anchor=south, font=\sffamily\fontsize{10}{12}\selectfont, text=fmOrangeDark] at (4.15, 12.30) {$\times\eta_i$};
+
+% 2. Dashed Box around Resulting Update \Delta W_i
+\draw[draw=fmBlue!50, dashed, rounded corners=3.5pt, fill=fmBlueLight!30, line width=0.65pt] 
+  (4.48, 11.22) rectangle (6.90, 13.00);
+\node[anchor=south, font=\sffamily\bfseries\fontsize{10}{12}\selectfont, text=fmBlue] at (5.69, 13.08) {Update $\Delta W_i$};
+
+% Matrix \Delta W_i (5 cols x 5 rows)
+
+\begin{scope}[shift={(5.14, 11.72)}]
+  \foreach \r in {0,...,4} {
+    \foreach \c in {0,...,4} {
+      \draw[draw=fmBlue!60, fill=white, line width=0.3pt] (\c*0.21, \r*0.20) rectangle ++(0.21, 0.20);
+    }
+  }
+  \fill[fmBlue!75] (0.00, 0.60) rectangle ++(0.21, 0.20);
+  \fill[fmBlue!40] (0.21, 0.60) rectangle ++(0.21, 0.20);
+  \fill[fmBlue!80] (0.42, 0.60) rectangle ++(0.21, 0.20);
+  \fill[fmBlue!50] (0.63, 0.60) rectangle ++(0.21, 0.20);
+  \fill[fmBlue!85] (0.00, 0.20) rectangle ++(0.21, 0.20);
+  \fill[fmBlue!45] (0.21, 0.20) rectangle ++(0.21, 0.20);
+  \fill[fmBlue!70] (0.42, 0.20) rectangle ++(0.21, 0.20);
+\end{scope}
+\node[font=\sffamily\fontsize{10}{12}\selectfont, text=fmGrayText] at (5.66, 11.44) {$d_{\mathrm{out}}\!\times\! d_{\mathrm{in}}$};
+
+
+% Arrow 1 -> 2
+\draw[pipelineArrow] (7.30, 14.50) -- (7.80, 14.50);
+
+
+% -------------------------------------------------------------------------
+% STAGE 2: FUNCTIONAL PROBING (X = 7.80 to 15.30, Y = 10.95 to 18.05)
+% -------------------------------------------------------------------------
+\draw[stageBox] (7.80, 10.95) rectangle (15.30, 18.05);
+
+% Header
+\node[stepCircleNavy] at (8.30, 17.55) {2};
+\node[anchor=west, font=\sffamily\bfseries\fontsize{14}{17}\selectfont, text=fmNavy] at (8.85, 17.55) {Functional Probing};
+
+
+% --- Stage 2 body: the signature is a DIFFERENCE of two forward passes.
+%     Eq. 3 defines s_i^l(x) = h_{theta0+dtheta_i} - h_{theta0}; the earlier
+%     version drew only the adapted pass, hiding the defining operation.
+% Grouping panels (drawn first so the layer cards sit on top of them).
+% The frozen pass gets an "ice" treatment with a snowflake marker; the adapted
+% pass gets the adapter tint. Both are frozen at probe time -- nothing is
+% trained here -- so the snowflake marks the base, and the adapted column is
+% distinguished by the injected \Delta\theta_i rather than by a flame.
+\draw[draw=fmIceBorder, fill=fmIceFill, rounded corners=5pt, line width=0.8pt]
+  (7.90, 13.34) rectangle (9.92, 16.68);
+\draw[draw=fmAdaptBorder, fill=fmAdaptFill, rounded corners=5pt, line width=0.8pt]
+  (10.24, 13.34) rectangle (11.99, 16.68);
+
+% Column headers, inside their panels
+\pic at (8.08, 16.34) {snowflake};
+\node[anchor=west, font=\sffamily\bfseries\fontsize{10}{12}\selectfont, text=fmIceText]
+  at (8.26, 16.33) {Frozen $\theta_0$};
+\node[anchor=center, font=\sffamily\bfseries\fontsize{10}{12}\selectfont, text=fmTealDark]
+  at (11.15, 16.33) {$\theta_0 + \Delta\theta_i$};
+
+% -- Column A: frozen base pass (grey) --
+\draw[innerCard, fill=white, draw=fmIceBorder] (8.20, 15.42) rectangle (9.70, 16.15);
+\node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmIceText] at (8.95, 15.79) {Layer $L$};
+\draw[innerCard, fill=white, draw=fmIceBorder] (8.20, 14.47) rectangle (9.70, 15.20);
+\node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmIceText] at (8.95, 14.84) {Layer $\ell$};
+\draw[innerCard, fill=white, draw=fmIceBorder] (8.20, 13.52) rectangle (9.70, 14.25);
+\node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmIceText] at (8.95, 13.89) {Layer $1$};
+
+% -- Column B: adapted pass (teal) --
+\draw[innerCard, fill=white, draw=fmTealDark, line width=0.9pt] (10.40, 15.42) rectangle (11.90, 16.15);
+\node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmNavy] at (11.15, 15.79) {Layer $L$};
+\draw[innerCard, fill=fmTealLight, draw=fmTealDark, line width=1.1pt] (10.40, 14.47) rectangle (11.90, 15.20);
+\node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmNavy] at (11.15, 14.84) {Layer $\ell$};
+\draw[innerCard, fill=white, draw=fmTealDark, line width=0.9pt] (10.40, 13.52) rectangle (11.90, 14.25);
+\node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmNavy] at (11.15, 13.89) {Layer $1$};
+
+% adapter injected into the adapted column only
+\node[anchor=west, draw=fmTealDark, fill=fmTealLight, rounded corners=2.5pt, line width=0.7pt,
+      inner xsep=3.5pt, inner ysep=1.6pt,
+      font=\sffamily\bfseries\fontsize{10}{12}\selectfont, text=fmTealDark] (adpT) at (12.02, 14.84) {$\Delta\theta_i$};
+\draw[->, line width=0.9pt, draw=fmTealDark] (adpT.west) -- (11.90, 14.84);
+
+% both passes feed the subtraction node
+\node[draw=fmNavy, circle, fill=white, line width=0.9pt, inner sep=1.6pt,
+      font=\bfseries\fontsize{11}{13}\selectfont, text=fmNavy] (subNode) at (10.05, 12.78) {$-$};
+\draw[->, line width=1.0pt, draw=fmIce!85] (8.95, 13.52) -- (8.95, 12.78) -- (subNode.west);
+\draw[->, line width=1.0pt, draw=fmTealDark]   (11.15, 13.52) -- (11.15, 13.22) -- (10.05, 13.22) -- (subNode.north);
+
+% residual title + waves
+\node[anchor=center, font=\sffamily\fontsize{11}{13}\selectfont\bfseries, text=fmDark]
+  at (13.55, 16.19) {Residuals $\delta h_i^{\ell}(x)$};
+% route right at the subtraction height, then branch UP to the two waves,
+% so the path never crosses the description pill below
+\draw[line width=1.0pt, draw=fmNavy] (subNode.east) -- (13.20, 12.78);
+% shared riser stays neutral; only the short arms carry the depth colours
+\draw[line width=1.0pt, draw=fmNavy] (13.20, 12.78) -- (13.20, 15.35);
+\draw[->, line width=1.0pt, draw=fmSigB] (13.20, 13.70) -- (13.44, 13.70);
+\draw[->, line width=1.0pt, draw=fmSig]  (13.20, 15.35) -- (13.44, 15.35);
+
+\draw[draw=fmSig, line width=1.5pt] (13.49, 15.35) sin (13.73, 15.58) cos (13.97, 15.35) sin (14.21, 15.12) cos (14.45, 15.35);
+\node[anchor=west, font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmSigDark] at (14.53, 15.35) {$\ell{=}L$};
+
+\draw[draw=fmSigB, line width=1.5pt] (13.49, 13.70) sin (13.73, 13.93) cos (13.97, 13.70) sin (14.21, 13.47) cos (14.45, 13.70);
+\node[anchor=west, font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmSigBDark] at (14.53, 13.70) {$\ell{=}1$};
+
+% Bottom Pill for Stage 2 (12pt font, 2 clean lines, NO hyphenation)
+\node[descPillTeal, text width=6.0cm] at (11.55, 11.90) {
+  \mbox{Token-pooled residual per layer,}\\
+  \mbox{recorded across all $L$ layers}
+};
+
+% Arrow 2 -> 3
+\draw[pipelineArrow] (15.30, 14.50) -- (15.80, 14.50);
+
+
+% -------------------------------------------------------------------------
+% STAGE 3: FUNCTIONAL SIGNATURES (X = 15.80 to 22.70, Y = 10.95 to 18.05)
+% -------------------------------------------------------------------------
+\draw[stageBox] (15.80, 10.95) rectangle (22.70, 18.05);
+
+% Header
+\node[stepCircleNavy] at (16.30, 17.55) {3};
+\node[anchor=west, font=\sffamily\bfseries\fontsize{13.5}{16}\selectfont, text=fmNavy] at (16.85, 17.55) {Functional Signatures};
+
+% Clean, uncrowded subtitle centered with ample margin on both sides
+\node[anchor=west, font=\sffamily\fontsize{11.5}{14}\selectfont, text=fmDark] at (16.30, 17.00) {
+  Signature $S_i \in \mathbb{R}^{L \times N \times d}$
+};
+
+% Feature matrices (Refined Heatmap Grids for Layer L and Layer 1)
+\node[font=\fontsize{10}{12}\selectfont\bfseries, text=fmSigDark] at (16.52, 15.95) {$\ell=L$};
+\begin{scope}[shift={(16.15, 14.85)}]
+  \foreach \r in {0,1,2} {
+    \foreach \c in {0,1,2} {
+      \draw[draw=fmSig!60, fill=fmSigLight, line width=0.35pt] (\c*0.25, \r*0.25) rectangle ++(0.25, 0.25);
+    }
+  }
+  \fill[fmSig!85] (0.00, 0.50) rectangle ++(0.25, 0.25);
+  \fill[fmSig!55] (0.50, 0.25) rectangle ++(0.25, 0.25);
+  \fill[fmSig!70] (0.25, 0.00) rectangle ++(0.25, 0.25);
+\end{scope}
+
+\node[font=\fontsize{11}{13}\selectfont, text=fmGrayText] at (16.52, 14.44) {$\vdots$};
+
+\begin{scope}[shift={(16.15, 13.25)}]
+  \foreach \r in {0,1,2} {
+    \foreach \c in {0,1,2} {
+      \draw[draw=fmSigB!60, fill=fmSigBLight, line width=0.35pt] (\c*0.25, \r*0.25) rectangle ++(0.25, 0.25);
+    }
+  }
+  \fill[fmSigB!85] (0.25, 0.50) rectangle ++(0.25, 0.25);
+  \fill[fmSigB!55] (0.00, 0.25) rectangle ++(0.25, 0.25);
+  \fill[fmSigB!70] (0.50, 0.00) rectangle ++(0.25, 0.25);
+\end{scope}
+\node[font=\fontsize{10}{12}\selectfont\bfseries, text=fmSigBDark] at (16.52, 12.95) {$\ell=1$};
+
+% Set Encoder box
+\draw[->, line width=1.0pt, draw=fmNavy] (17.10, 14.44) -- (17.75, 14.44);
+
+\draw[draw=fmBlue, fill=fmBlueLight, rounded corners=6pt, line width=1.1pt] (17.75, 13.00) rectangle (19.65, 15.80);
+\node[font=\sffamily\fontsize{15}{18}\selectfont\bfseries, text=fmBlue] at (18.70, 15.00) {$g_\phi$};
+\node[font=\sffamily\fontsize{11}{13}\selectfont\bfseries, text=fmDark] at (18.70, 14.10) {Set};
+\node[font=\sffamily\fontsize{11}{13}\selectfont\bfseries, text=fmDark] at (18.70, 13.60) {Encoder};
+
+% Task embedding node
+\draw[->, line width=1.2pt, draw=fmOrangeDark] (19.65, 14.44) -- (20.55, 14.44);
+\node[circle, fill=fmTealDark, text=white, font=\sffamily\bfseries\fontsize{13}{15}\selectfont, inner sep=2pt, minimum size=8.5mm] (ziNode) at (21.15, 14.44) {$z_i$};
+\node[font=\sffamily\fontsize{10.5}{12.5}\selectfont\bfseries, text=fmTealDark] at (21.15, 13.45) {$(d_z\text{-dim})$};
+
+% Bottom Pill for Stage 3 (12pt font, 2 clean lines, NO hyphenation)
+\node[descPillTeal, text width=5.6cm] at (19.25, 11.90) {
+  \mbox{Permutation-invariant mean}\\
+  \mbox{pooling over the $N$ probes}
+};
+
+
+% =========================================================================
+% INTER-PHASE CONNECTOR RIBBON (Y = 9.55 to 10.35)
+% =========================================================================
+\draw[draw=fmBannerBorder, fill=fmBannerBg, rounded corners=5pt, line width=0.95pt] (0.30, 9.55) rectangle (22.70, 10.35);
+\node[font=\sffamily\fontsize{11.5}{14}\selectfont\bfseries, text=fmBannerText] at (11.50, 9.95) {
+  Task Embeddings $\{z_i\}_{i=1}^K$ \;\scalebox{1.1}{$\Longrightarrow$}\; \text{PHASE B: Interaction-Aware Merging Core \& Synthesis}
+};
+
+% Feed arrow down from Stage 3 into ribbon
+\draw[->, line width=1.5pt, draw=fmNavy] (19.25, 10.95) -- (19.25, 10.35);
+% Feed arrow down from ribbon into Stage 4
+\draw[->, line width=1.5pt, draw=fmOrangeDark] (3.87, 9.55) -- (3.87, 8.95);
+
+
+% =========================================================================
+% ROW 2: PHASE B - INTERACTION CORE & SYNTHESIS (Y = 1.25 to 8.95)
+% =========================================================================
+
+% -------------------------------------------------------------------------
+% ORANGE INTERACTION-AWARE MERGING BOUNDING BOX (Enclosing Stages 4 and 5)
+% -------------------------------------------------------------------------
+\draw[coreBox] (0.30, 1.25) rectangle (15.40, 8.95);
+
+% Novel Core Header Badge
+\node[anchor=center, fill=fmOrangeDark, text=white, rounded corners=4pt,
+      font=\sffamily\bfseries\fontsize{11.5}{14}\selectfont, inner xsep=12pt, inner ysep=3.5pt] at (7.85, 8.95)
+  {INTERACTION-AWARE MERGING \;\textcolor{white!75}{$\cdot$}\; predicted interference drives gating};
+
+
+% -------------------------------------------------------------------------
+% STAGE 4: PAIRWISE INTERACTION (X = 0.55 to 7.20, Y = 1.50 to 8.50)
+% -------------------------------------------------------------------------
+\draw[innerCard, draw=fmOrangeBorder!80!fmGrayBorder] (0.55, 1.50) rectangle (7.20, 8.50);
+
+% Header
+\node[stepCircleOrange] at (1.10, 8.00) {4};
+\node[anchor=west, font=\sffamily\bfseries\fontsize{14}{17}\selectfont, text=fmNavy] at (1.65, 8.00) {Pairwise Interaction};
+
+% Subtitle with large, legible bold math subscripts
+\node[anchor=north west, font=\sffamily\fontsize{11.5}{14.5}\selectfont, text=fmDark, align=left] at (0.75, 7.45) {
+  \textbf{Retention} $\;\boldsymbol{\hat{y}_{ij}} = f_{\mathrm{ret}}(\boldsymbol{z_i}, \boldsymbol{z_j})$\\[3pt]
+  \textbf{Interference} $\;\boldsymbol{\hat{I}_{ij}} = f_{\mathrm{int}}(\boldsymbol{z_i}, \boldsymbol{z_j})$
+};
+
+% Pair nodes
+\node[circle, fill=fmTealDark, text=white, font=\sffamily\bfseries\fontsize{12}{14}\selectfont, inner sep=1pt, minimum size=7.5mm] (zi) at (1.25, 5.40) {$z_i$};
+\node[circle, fill=fmTealDark, text=white, font=\sffamily\bfseries\fontsize{12}{14}\selectfont, inner sep=1pt, minimum size=7.5mm] (zj) at (1.25, 3.95) {$z_j$};
+
+% Retention Bar: Height 1.20, text on top with clear margin, squares below
+\draw[innerCard, draw=fmGreenDark!80, fill=white, line width=0.85pt] (2.25, 4.75) rectangle (6.95, 6.00);
+\node[anchor=west, font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmGreenDark] at (2.45, 5.72) {all $\binom{K}{2}$ pairs};
+\foreach \b in {0,1,2,3,4} {
+  \draw[fill=fmRetainedFill, draw=fmRetainedBorder, rounded corners=2pt] (2.45 + \b*0.62, 5.02) rectangle (2.95 + \b*0.62, 5.37);
+}
+\node[font=\fontsize{11}{13}\selectfont\bfseries, text=fmGreenDark] at (6.15, 5.20) {$\cdots$};
+
+% Interference Bar: Height 1.20, text on top with clear margin, squares below
+\draw[innerCard, draw=fmOrangeDark!80, fill=white, line width=0.85pt] (2.25, 3.30) rectangle (6.95, 4.55);
+\node[anchor=west, font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmOrangeDark] at (2.45, 4.27) {all $\binom{K}{2}$ pairs};
+\foreach \b in {0,1,2,3,4} {
+  \draw[fill=fmMarginalFill, draw=fmMarginalBorder, rounded corners=2pt] (2.45 + \b*0.62, 3.57) rectangle (2.95 + \b*0.62, 3.92);
+}
+\node[font=\fontsize{11}{13}\selectfont\bfseries, text=fmOrangeDark] at (6.15, 3.75) {$\cdots$};
+
+% Connecting paths from zi, zj to separate input ports on each card
+% Generous vertical separation between ports ensures ZERO arrowhead collision!
+\draw[->, line width=0.85pt, draw=fmTealDark, dashed, shorten >=2.5pt, >={Stealth[length=2.2mm, width=1.6mm]}] 
+  (zi.east) -- (2.25, 5.55);
+\draw[->, line width=0.85pt, draw=fmTealDark, dashed, shorten >=2.5pt, >={Stealth[length=2.2mm, width=1.6mm]}] 
+  (zj.north east) -- (2.25, 5.15);
+
+\draw[->, line width=0.85pt, draw=fmTealDark, dashed, shorten >=2.5pt, >={Stealth[length=2.2mm, width=1.6mm]}] 
+  (zi.south east) -- (2.25, 4.15);
+\draw[->, line width=0.85pt, draw=fmTealDark, dashed, shorten >=2.5pt, >={Stealth[length=2.2mm, width=1.6mm]}] 
+  (zj.east) -- (2.25, 3.75);
+
+% Bottom Pill for Stage 4 (Cleanly bounded INSIDE Stage 4 with generous margins)
+\node[descPillOrange, text width=5.6cm, font=\sffamily\fontsize{10}{12.5}\selectfont, inner xsep=4.5pt, inner ysep=3.5pt] at (3.87, 2.22) {
+  \mbox{Learned cross-task interaction}\\
+  \mbox{without accessing source data}
+};
+
+% Arrow 4 -> 5 (Shorten to stop cleanly before Stage 5 border)
+\draw[coreArrow] (7.20, 4.80) -- (7.65, 4.80);
+
+
+% -------------------------------------------------------------------------
+% STAGE 5: COMPONENT GATING (X = 7.70 to 15.15, Y = 1.50 to 8.50)
+% -------------------------------------------------------------------------
+\draw[innerCard, draw=fmOrangeBorder!80!fmGrayBorder] (7.70, 1.50) rectangle (15.15, 8.50);
+
+% Header row - full width available for title
+\node[stepCircleOrange] at (8.25, 8.00) {5};
+\node[anchor=west, font=\sffamily\bfseries\fontsize{14}{17}\selectfont, text=fmNavy] at (8.80, 8.00) {Component Gating};
+
+% Key Novel Component Badge - Cleanly centered with ample margins on both sides
+\node[anchor=center, fill=fmRed, text=white, rounded corners=3.5pt,
+      font=\sffamily\bfseries\fontsize{10}{12}\selectfont, inner xsep=8pt, inner ysep=2.2pt] at (11.42, 7.42)
+  {LEARNED COMPONENT GATE};
+
+% Subtitle
+\node[anchor=center, font=\sffamily\fontsize{10.5}{12.5}\selectfont, text=fmDark] at (11.42, 6.98) {
+  Rank-1 SVD components $c_{ir}^{\ell}$ $\cdot$ gate $G_\omega$
+};
+
+% Colorblind-safe Legend (Distinct values, shapes, and border styling in dedicated card)
+\draw[innerCard, fill=fmGrayLight!70, draw=fmGrayBorder!60] (8.15, 6.25) rectangle (14.70, 6.70);
+\node[anchor=center, font=\sffamily\fontsize{10}{12}\selectfont\bfseries] at (11.42, 6.48) {
+  \textcolor{fmRetainedFill}{\scalebox{1.05}{$\blacksquare$}\,Retained} \quad
+  \textcolor{fmMarginalBorder}{\scalebox{1.05}{$\blacksquare$}\,Marginal} \quad
+  \textcolor{fmDark!70}{\scalebox{1.05}{$\square$}\,Suppressed}
+};
+
+% Component Rows - shifted right with generous margin from border 7.70
+% Row r=1
+\node[font=\fontsize{10}{12}\selectfont\bfseries, text=fmDark] at (8.32, 5.85) {$r=1$};
+\draw[fill=fmRetainedFill, draw=fmRetainedBorder, line width=0.8pt, rounded corners=2pt] (8.75, 5.65) rectangle (9.15, 6.05);
+\draw[fill=fmMarginalFill, draw=fmMarginalBorder, line width=0.8pt, rounded corners=2pt] (9.25, 5.65) rectangle (9.65, 6.05);
+\draw[fill=fmMarginalFill, draw=fmMarginalBorder, line width=0.8pt, rounded corners=2pt] (9.75, 5.65) rectangle (10.15, 6.05);
+\node[font=\fontsize{10}{12}\selectfont, text=fmGrayText] at (10.45, 5.85) {$\cdot\cdot$};
+\draw[fill=fmSuppressedFill, draw=fmSuppressedBorder, densely dashed, line width=0.7pt, rounded corners=2pt] (10.75, 5.65) rectangle (11.15, 6.05);
+
+% Row r=2
+\node[font=\fontsize{10}{12}\selectfont\bfseries, text=fmDark] at (8.32, 4.80) {$r=2$};
+\draw[fill=fmRetainedFill, draw=fmRetainedBorder, line width=0.8pt, rounded corners=2pt] (8.75, 4.60) rectangle (9.15, 5.00);
+\draw[fill=fmRetainedFill, draw=fmRetainedBorder, line width=0.8pt, rounded corners=2pt] (9.25, 4.60) rectangle (9.65, 5.00);
+\draw[fill=fmMarginalFill, draw=fmMarginalBorder, line width=0.8pt, rounded corners=2pt] (9.75, 4.60) rectangle (10.15, 5.00);
+\node[font=\fontsize{10}{12}\selectfont, text=fmGrayText] at (10.45, 4.80) {$\cdot\cdot$};
+\draw[fill=fmSuppressedFill, draw=fmSuppressedBorder, densely dashed, line width=0.7pt, rounded corners=2pt] (10.75, 4.60) rectangle (11.15, 5.00);
+
+% Vertical dots
+\node[font=\fontsize{11}{13}\selectfont, text=fmGrayText] at (8.95, 4.28) {$\vdots$};
+\node[font=\fontsize{11}{13}\selectfont, text=fmGrayText] at (9.45, 4.28) {$\vdots$};
+
+% Row r=R (plenty of room on left and right)
+\node[font=\fontsize{10}{12}\selectfont\bfseries, text=fmDark] at (8.32, 3.75) {$r=R$};
+\draw[fill=fmRetainedFill, draw=fmRetainedBorder, line width=0.8pt, rounded corners=2pt] (8.75, 3.55) rectangle (9.15, 3.95);
+\draw[fill=fmMarginalFill, draw=fmMarginalBorder, line width=0.8pt, rounded corners=2pt] (9.25, 3.55) rectangle (9.65, 3.95);
+\draw[fill=fmSuppressedFill, draw=fmSuppressedBorder, densely dashed, line width=0.7pt, rounded corners=2pt] (9.75, 3.55) rectangle (10.15, 3.95);
+\node[font=\fontsize{10}{12}\selectfont, text=fmGrayText] at (10.45, 3.75) {$\cdot\cdot$};
+\draw[fill=fmSuppressedFill, draw=fmSuppressedBorder, densely dashed, line width=0.7pt, rounded corners=2pt] (10.75, 3.55) rectangle (11.15, 3.95);
+
+% Direct connection arrow into Gate Function Box
+\draw[->, line width=1.1pt, draw=fmOrangeDark] (11.25, 4.80) -- (11.75, 4.80);
+
+% Gate Function Box (Generous size, clear sigmoid)
+\draw[innerCard, draw=fmNavy, fill=white, line width=1.0pt] (11.75, 3.40) rectangle (13.55, 6.20);
+\node[font=\sffamily\fontsize{10.5}{12.5}\selectfont\bfseries, text=fmNavy] at (12.65, 5.90) {Gate $G_\omega$};
+\node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmOrangeDark] at (12.65, 3.62) {$\alpha_{ir}^{\ell}\!\in\![0,1]$};
+\node[anchor=north, font=\sffamily\fontsize{10}{12}\selectfont, text=fmDark] at (12.65, 3.34) {in: $\gamma_{ir}^{\ell},\,\rho_{ir}^{\ell},\,e_\ell,\,z_i,\,\bar{y}_i,\,\bar{I}_i$};
+
+% Sigmoid axis and curve (Clean, uncluttered, no overlapping lines)
+\draw[draw=fmGrayBorder, dashed, line width=0.55pt] (12.00, 4.80) -- (13.30, 4.80);
+\draw[draw=fmNavy, line width=1.6pt] (12.05, 3.95) cos (12.65, 4.80) sin (13.25, 5.65);
+
+% Gate outputs (Aligned with Stage 6 inputs at 5.85, 4.80, 3.75)
+\draw[->, line width=1.2pt, draw=fmRetainedFill] (13.55, 5.85) -- (14.65, 5.85);
+\node[circle, fill=fmRetainedFill, inner sep=1.5pt] at (14.65, 5.85) {};
+
+\draw[->, line width=1.2pt, draw=fmMarginalBorder] (13.55, 4.80) -- (14.65, 4.80);
+\node[circle, fill=fmMarginalBorder, inner sep=1.5pt] at (14.65, 4.80) {};
+
+\draw[->, line width=1.2pt, draw=fmGrayText] (13.55, 3.75) -- (14.65, 3.75);
+\node[circle, fill=fmGrayBorder, inner sep=1.5pt] at (14.65, 3.75) {};
+
+% Bottom Pill for Stage 5 (Cleanly bounded INSIDE Stage 5 with generous margins)
+\node[descPillOrange, text width=6.4cm, font=\sffamily\fontsize{10}{12.5}\selectfont, inner xsep=4.5pt, inner ysep=3.5pt] at (11.42, 2.22) {
+  \mbox{Suppresses colliding leading modes;}\\
+  \mbox{preserves trailing high-utility modes}
+};
+
+% Arrow 5 -> 6
+\draw[pipelineArrow] (15.40, 4.80) -- (15.80, 4.80);
+
+
+% -------------------------------------------------------------------------
+% STAGE 6: FIXED-RANK SYNTHESIS (X = 15.80 to 22.70, Y = 1.25 to 8.95)
+% -------------------------------------------------------------------------
+\draw[stageBox] (15.80, 1.25) rectangle (22.70, 8.95);
+
+% Header
+\node[stepCircleNavy] at (16.35, 8.40) {6};
+\node[anchor=west, font=\sffamily\bfseries\fontsize{13.5}{16}\selectfont, text=fmNavy] at (16.90, 8.40) {Fixed-Rank Synthesis};
+
+% Subtitle
+\node[anchor=north west, font=\sffamily\fontsize{10.5}{13}\selectfont, text=fmDark, align=left] at (16.05, 8.04) {
+  \textbf{TSVD} to target rank $R^{*}_{\ell} = 16$\\[1.5pt]
+  {\fontsize{10}{12}\selectfont over $\textstyle\sum_{i,r}\alpha_{ir}^{\ell}c_{ir}^{\ell}$, all $K$}
+};
+
+% Incoming gated components: these are the gated components of ALL K adapters,
+% not three isolated ones -- label them so the double sum is readable.
+
+% Incoming gated components (Aligned at 5.85, 4.80, 3.75)
+\draw[fill=fmRetainedFill, draw=fmRetainedBorder, line width=0.8pt, rounded corners=2pt] (16.05, 5.65) rectangle (16.45, 6.05);
+\draw[fill=fmRetainedFill, draw=fmRetainedBorder, line width=0.8pt, rounded corners=2pt] (16.05, 4.60) rectangle (16.45, 5.00);
+\draw[fill=fmRetainedFill, draw=fmRetainedBorder, line width=0.8pt, rounded corners=2pt] (16.05, 3.55) rectangle (16.45, 3.95);
+
+% TSVD Funnel (Generously sized with NO text collisions)
+\draw[draw=fmNavy, fill=fmBlueLight!50, line width=1.2pt] 
+  (16.70, 6.65) -- (18.15, 5.65) -- (18.15, 3.95) -- (16.70, 2.95) -- cycle;
+
+\node[font=\sffamily\fontsize{11}{13}\selectfont\bfseries, text=fmNavy, align=center] at (17.42, 5.10) {TSVD};
+\node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmBlue, align=center] at (17.42, 4.50) {rank $R^*_{\ell}$};
+
+\draw[->, line width=0.9pt, draw=fmNavy] (16.45, 5.85) -- (16.75, 5.85);
+\draw[->, line width=0.9pt, draw=fmNavy] (16.45, 4.80) -- (16.75, 4.80);
+\draw[->, line width=0.9pt, draw=fmNavy] (16.45, 3.75) -- (16.75, 3.75);
+
+% Output Arrow from Funnel into Merged Adapter
+\draw[->, line width=1.6pt, draw=fmNavy] (18.15, 4.80) -- (18.85, 4.80);
+
+% Merged Adapter Card (Refined Academic Matrix Grid Layout)
+\draw[innerCard, draw=fmNavy, fill=white, line width=1.1pt] (18.85, 3.10) rectangle (22.50, 6.95);
+\node[font=\sffamily\fontsize{11.5}{13.5}\selectfont\bfseries, text=fmNavy] at (20.67, 6.60) {Merged LoRA};
+\node[font=\sffamily\fontsize{10}{12}\selectfont\bfseries, text=fmNavy!85] at (20.67, 6.22) {Adapter $\Delta W^{\ell,*}$};
+
+% Separator line
+\draw[draw=fmGrayBorder!50, line width=0.45pt] (18.95, 6.00) -- (22.40, 6.00);
+
+% Merged Matrix Grid (5x5, enlarged so the synthesised update reads clearly)
+\begin{scope}[shift={(19.925, 4.42)}]
+  \foreach \r in {0,...,4} {
+    \foreach \c in {0,...,4} {
+      \draw[draw=fmNavy!40, fill=white, line width=0.35pt] (\c*0.30, \r*0.30) rectangle ++(0.30, 0.30);
+    }
+  }
+  % Multi-domain composite heatmap
+
+  \fill[fmTealDark!80] (0.00, 0.90) rectangle ++(0.30, 0.30);
+  \fill[fmTeal!60] (0.30, 0.90) rectangle ++(0.30, 0.30);
+  \fill[fmTealDark!85] (0.60, 0.90) rectangle ++(0.30, 0.30);
+  \fill[fmBlue!70] (0.90, 0.90) rectangle ++(0.30, 0.30);
+  \fill[fmBlue!50] (1.20, 0.90) rectangle ++(0.30, 0.30);
+
+  \fill[fmTeal!70] (0.00, 0.60) rectangle ++(0.30, 0.30);
+  \fill[fmTealDark!80] (0.30, 0.60) rectangle ++(0.30, 0.30);
+  \fill[fmBlue!65] (0.60, 0.60) rectangle ++(0.30, 0.30);
+  \fill[fmBlue!85] (0.90, 0.60) rectangle ++(0.30, 0.30);
+  \fill[fmBlue!60] (1.20, 0.60) rectangle ++(0.30, 0.30);
+
+  \fill[fmOrangeDark!80] (0.00, 0.30) rectangle ++(0.30, 0.30);
+  \fill[fmOrange!60] (0.30, 0.30) rectangle ++(0.30, 0.30);
+  \fill[fmOrangeDark!70] (0.60, 0.30) rectangle ++(0.30, 0.30);
+  \fill[fmTealDark!70] (0.90, 0.30) rectangle ++(0.30, 0.30);
+  \fill[fmTeal!50] (1.20, 0.30) rectangle ++(0.30, 0.30);
+
+  \fill[fmOrange!70] (0.00, 0.00) rectangle ++(0.30, 0.30);
+  \fill[fmOrangeDark!85] (0.30, 0.00) rectangle ++(0.30, 0.30);
+  \fill[fmTeal!60] (0.60, 0.00) rectangle ++(0.30, 0.30);
+  \fill[fmBlue!75] (0.90, 0.00) rectangle ++(0.30, 0.30);
+\end{scope}
+
+\node[font=\sffamily\fontsize{10}{12}\selectfont, text=fmGrayText] at (20.67, 4.16) {$d_{\mathrm{out}}\!\times\! d_{\mathrm{in}}$};
+
+% rank badge with generous clearance below arrow and rank bars
+\node[anchor=center, fill=fmTealLight, text=fmTealDark, rounded corners=3.5pt, draw=fmTealBorder, line width=0.85pt,
+      font=\sffamily\bfseries\fontsize{10}{12}\selectfont, inner xsep=5.5pt, inner ysep=2.2pt] at (20.67, 3.55)
+  {$\operatorname{rank} R^{*}_{\ell} = 16$};
+
+% Bottom Pill for Stage 6 (12pt font, 2 clean lines, NO hyphenation)
+\node[descPillBlue, text width=5.6cm] at (19.25, 2.22) {
+  \mbox{Serves all $K$ tasks}\\
+  \mbox{in a single forward pass}
+};
+
+
+% =========================================================================
+% BOTTOM BANNER: MERGE-TIME GUARANTEE (Y = 0.20 to 0.85)
+% =========================================================================
+\draw[draw=fmTealBorder!90!fmTealDark, fill=fmTealLight, rounded corners=5pt, line width=1.0pt] (0.30, 0.20) rectangle (22.70, 0.85);
+\node[font=\sffamily\fontsize{11.5}{14}\selectfont, anchor=center] at (11.50, 0.52) {
+  \textbf{\color{fmTealDark} MERGE TIME} \;\textcolor{fmGrayText}{$\cdot$}\; \textbf{\textcolor{fmDark}{generic probes $+$ adapter weights}} \;\textcolor{fmGrayText}{$\cdot$}\; \textbf{\textcolor{fmTealDark}{no source-task examples, labels, or gradients}}
+};
+
+\end{tikzpicture}

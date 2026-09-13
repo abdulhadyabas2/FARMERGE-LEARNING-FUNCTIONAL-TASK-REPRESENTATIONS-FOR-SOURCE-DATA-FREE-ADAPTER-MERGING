@@ -1,0 +1,70 @@
+% ============================================================
+% Teaser: merge-time cost vs. oracle retention.
+% Authored at final print size; do NOT resizebox.
+% ============================================================
+\input{_style.tex}
+\definecolor{tzBoxA}{HTML}{E7EFF7}
+\definecolor{tzBoxB}{HTML}{F8EDE3}
+\definecolor{tzLabA}{HTML}{5A7590}
+\definecolor{tzLabB}{HTML}{A9662F}
+\begin{tikzpicture}[font=\sffamily\fontsize{7.4}{8.8}\selectfont]
+\begin{axis}[
+  width=9.7cm, height=4.9cm, scale only axis,
+  xmode=log, log basis x=10,
+  xlabel={Merge-time wall clock (s), $K{=}12$ adapters},
+  ylabel={Oracle retention (\%)},
+  xlabel style={font=\sffamily\fontsize{7.4}{8.8}\selectfont, text=fmNavy, yshift=2pt},
+  ylabel style={font=\sffamily\fontsize{7.4}{8.8}\selectfont, text=fmNavy, yshift=-4pt},
+  tick label style={font=\sffamily\fontsize{6.6}{7.8}\selectfont, text=fmNavy},
+  xmin=0.5, xmax=400, ymin=78, ymax=101.5,
+  xtick={1,10,100},
+  xticklabels={$10^0$,$10^1$,$10^2$},
+  ytick={80,85,90,95,100},
+  axis lines*=left,
+  axis line style={draw=fmGray, line width=0.5pt},
+  tick style={draw=fmGray, line width=0.4pt},
+  ymajorgrids=true, xmajorgrids=true,
+  grid style={draw=fmGridGray, line width=0.35pt},
+  clip=false,
+]
+
+% ---- shaded family regions (background) ----
+\begin{scope}[on background layer]
+  \fill[tzBoxA, rounded corners=3pt]
+    (axis cs:0.62,79.0) rectangle (axis cs:24.5,97.4);
+  \fill[tzBoxB, rounded corners=3pt]
+    (axis cs:31,85.8) rectangle (axis cs:245,95.4);
+\end{scope}
+\node[text=tzLabA, font=\sffamily\bfseries\fontsize{7}{8}\selectfont, anchor=south east]
+  at (axis cs:19.5,80.2) {Data-free at merge time};
+\node[text=tzLabB, font=\sffamily\bfseries\fontsize{7}{8}\selectfont, anchor=south east]
+  at (axis cs:238,86.2) {Needs merge-time data};
+
+% ---- algebraic parameter-space heuristics ----
+\addplot[only marks, mark=*, mark size=1.5pt, draw=fmGray, fill=fmGray]
+  coordinates {(0.8,80.90) (1.2,86.82) (4.2,92.23) (5.8,94.38)};
+% ---- singular-subspace methods ----
+\addplot[only marks, mark=*, mark size=1.5pt, draw=fmBlue, fill=fmBlue]
+  coordinates {(14.5,96.08) (16.2,96.44)};
+% ---- methods requiring merge-time data ----
+\addplot[only marks, mark=*, mark size=1.5pt, draw=fmOrange, fill=fmOrange]
+  coordinates {(42.1,90.37) (85.3,93.39) (124.5,88.94)};
+% ---- ours ----
+\addplot[only marks, mark=star, mark size=3.4pt, line width=0.8pt,
+         draw=fmTealDk, fill=fmTeal] coordinates {(18.4,98.39)};
+
+% ---- point labels ----
+\node[text=fmGray, anchor=south, inner sep=1.6pt] at (axis cs:0.8,80.90) {Uniform};
+\node[text=fmGray, anchor=west,  inner sep=2.6pt] at (axis cs:1.2,86.82) {Task Arith.};
+\node[text=fmGray, anchor=east, inner sep=2.6pt] at (axis cs:4.2,92.23) {TIES};
+\node[text=fmGray, anchor=north, inner sep=2.4pt] at (axis cs:5.8,94.20) {DARE-TIES};
+\node[text=fmBlue, anchor=east, inner sep=2.8pt] at (axis cs:14.5,95.90) {CT-Merging};
+\node[text=fmBlue, anchor=south east, inner sep=2.2pt] at (axis cs:16.6,96.55) {TaDA};
+\node[text=fmOrange, anchor=north, inner sep=2.4pt] at (axis cs:42.1,90.25) {RegMean};
+\node[text=fmOrange, anchor=south, inner sep=2.4pt] at (axis cs:85.3,93.45) {LoraHub$^\dagger$};
+\node[text=fmOrange, anchor=west, inner sep=2.8pt] at (axis cs:124.5,88.94) {Fisher};
+\node[text=fmTealDk, font=\sffamily\bfseries\fontsize{7.6}{9}\selectfont,
+      anchor=south, inner sep=3pt] at (axis cs:18.4,98.55) {FARMerge (Ours)};
+
+\end{axis}
+\end{tikzpicture}
