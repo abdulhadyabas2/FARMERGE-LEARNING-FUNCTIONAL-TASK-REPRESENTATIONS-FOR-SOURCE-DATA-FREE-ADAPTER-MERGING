@@ -126,7 +126,7 @@ def build_gate_episode(
     compute_device: str | torch.device = "cpu",
     epsilon: float = 1e-8,
 ) -> GateEpisode:
-    """Construct a tensor-only Eq. 14 episode from a loaded development bank."""
+    """Construct a tensor-only Eq. 12 episode from a loaded development bank."""
 
     if len(adapter_names) < 2:
         raise ValueError("a gate episode requires at least two adapters")
@@ -355,7 +355,7 @@ def ste_gated_linear(
 
 
 class FARMergeMetaTrainer:
-    """Two-stage trainer matching Eqs. 9 and 14."""
+    """Two-stage trainer matching Eqs. 7 and 12."""
 
     def __init__(self, model: FARMergeModel, device: str | torch.device = "cuda") -> None:
         self.model = model.to(device)
@@ -488,10 +488,15 @@ class FARMergeMetaTrainer:
         lambda_sparse: float = 1e-4,
         lambda_interference: float = 0.5,
     ) -> torch.Tensor:
-        """Compute Eq. 14 with real development-task validation batches."""
+        """Compute Eq. 12 with real development-task validation batches."""
 
         episode.validate()
         gates, predicted_retention, predicted_nonadditivity = self._episode_gates(episode)
+        compute_gate_gradients = torch.is_grad_enabled() and gates.requires_grad
+        # The base-model passes differentiate w.r.t. a detached leaf copy of the
+        # gates; the exact averaged dL_CE/dg is routed back through the encoder
+        # via the surrogate below, so the encoder graph is traversed only once.
+        gate_leaf = gates.detach().requires_grad_(compute_gate_gradients)
         module_updates = {}
         for parameter_name, module in episode.modules.items():
             if not parameter_name.endswith(".weight"):
@@ -509,7 +514,7 @@ class FARMergeMetaTrainer:
             target_weight = getattr(target_module, "weight", None)
             if target_weight is None or tuple(target_weight.shape) != (left.shape[1], right.shape[1]):
                 raise ValueError(f"base weight shape does not match components for {parameter_name}")
-            component_gates = gates[indices]
+            component_gates = gate_leaf[indices]
             with torch.no_grad():
                 b_star, a_star = compact_truncated_synthesis(
                     (left * component_gates.detach().unsqueeze(1)).T,
@@ -551,7 +556,6 @@ class FARMergeMetaTrainer:
 
         task_loss_values = []
         task_gate_gradients = []
-        compute_gate_gradients = torch.is_grad_enabled() and gates.requires_grad
         try:
             for batch in episode.validation_batches:
                 prepared = {
@@ -565,8 +569,10 @@ class FARMergeMetaTrainer:
                 task_loss_values.append(loss.detach())
                 if compute_gate_gradients:
                     task_gate_gradients.append(
-                        torch.autograd.grad(loss, gates, retain_graph=False)[0]
+                        torch.autograd.grad(loss, gate_leaf, retain_graph=True)[0]
                     )
+                # Release this batch's base-model graph before the next batch.
+                del output, loss
         finally:
             for handle in handles:
                 handle.remove()

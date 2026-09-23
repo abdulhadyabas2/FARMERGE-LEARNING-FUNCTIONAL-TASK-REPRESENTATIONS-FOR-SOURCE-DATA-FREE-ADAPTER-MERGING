@@ -19,7 +19,7 @@ def signed_relative_retention(
     oracle_score_j: torch.Tensor,
     epsilon: float = 1e-8,
 ) -> torch.Tensor:
-    """Compute Eq. 7's symmetric signed relative-retention target."""
+    """Compute Eq. 5's symmetric signed relative-retention target."""
 
     change_i = (merged_score_i - oracle_score_i) / (oracle_score_i.abs() + epsilon)
     change_j = (merged_score_j - oracle_score_j) / (oracle_score_j.abs() + epsilon)
@@ -33,7 +33,7 @@ def normalized_nonadditivity(
     epsilon: float = 1e-8,
     reduction: str = "mean",
 ) -> torch.Tensor:
-    """Compute the bounded activation non-additivity target from Eq. 8.
+    """Compute the bounded activation non-additivity target from Eq. 6.
 
     The first dimensions normally represent layers and probes. Any remaining
     dimensions (tokens and/or hidden width) are treated as feature dimensions.

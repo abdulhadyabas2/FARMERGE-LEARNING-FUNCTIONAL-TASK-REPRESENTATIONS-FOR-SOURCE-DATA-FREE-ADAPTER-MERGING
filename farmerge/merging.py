@@ -127,7 +127,7 @@ def functional_contribution_ratio(
     activations: torch.Tensor,
     epsilon: float = 1e-8,
 ) -> torch.Tensor:
-    """Compute Eq. 11 for every SVD component of one adapter module."""
+    """Compute Eq. 9 for every SVD component of one adapter module."""
 
     if activations.ndim != 2 or activations.shape[1] != decomposition.v.shape[0]:
         raise ValueError("module activation width does not match LoRA input width")
@@ -141,7 +141,7 @@ def collision_descriptors(
     current: CompactSVD,
     peers: Sequence[CompactSVD],
 ) -> torch.Tensor:
-    """Compute Eq. 12's positive, negative, and absolute collision terms."""
+    """Compute Eq. 10's positive, negative, and absolute collision terms."""
 
     if not peers:
         return current.s.new_zeros((current.s.numel(), 3))
@@ -173,7 +173,7 @@ class _StraightThroughTSVD(torch.autograd.Function):
 
     @staticmethod
     def backward(ctx: object, gradient: torch.Tensor) -> Tuple[torch.Tensor, None]:
-        # Eq. 14's straight-through approximation d(TSVD(W))/dW ~= I.
+        # Eqs. 12-13 straight-through approximation d(TSVD(W))/dW ~= I.
         return gradient, None
 
 

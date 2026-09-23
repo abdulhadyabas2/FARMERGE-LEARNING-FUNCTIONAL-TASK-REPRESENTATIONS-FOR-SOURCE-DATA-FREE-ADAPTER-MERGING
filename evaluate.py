@@ -28,7 +28,17 @@ PRIMARY_TASKS = (
     "mbpp",
     "xsum",
 )
-EXTERNAL_TASKS = ("mmlu_pro", "bbh", "ifeval", "math_500", "humaneval_plus")
+EXTERNAL_TASKS = (
+    "mmlu_pro",
+    "bbh",
+    "ifeval",
+    "math_500",
+    "humaneval_plus",
+    "truthfulqa_mc2",
+    "medqa",
+)
+# Scored by answer log-likelihood rather than generation.
+LOGLIKELIHOOD_TASKS = {"truthfulqa_mc2"}
 PLUGIN_REQUIRED = {"mbpp", "humaneval_plus", "ifeval"}
 
 
@@ -36,7 +46,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Evaluate a base or merged PEFT adapter")
     parser.add_argument("--base_model", required=True)
     parser.add_argument("--adapter_path", default=None)
-    parser.add_argument("--benchmark_type", choices=("primary_12", "external_5", "all"), default="primary_12")
+    parser.add_argument("--benchmark_type", choices=("primary_12", "external_7", "external_5", "all"), default="primary_12")
     parser.add_argument("--tasks", nargs="+", default=None)
     parser.add_argument("--data_root", default="./data")
     parser.add_argument("--output_file", default="evaluation_results.json")
@@ -103,7 +113,7 @@ def load_model(args: argparse.Namespace) -> Tuple[torch.nn.Module, object]:
 def task_path(data_root: Path, task: str) -> Path:
     if task in PRIMARY_TASKS:
         return data_root / "benchmarks_12" / task / "test_locked.jsonl"
-    return data_root / "external_5" / task / "eval_locked.jsonl"
+    return data_root / "external" / task / "eval_locked.jsonl"
 
 
 def load_samples(path: Path, max_samples: Optional[int]) -> list[Mapping[str, object]]:
@@ -138,7 +148,7 @@ def classification_value(task: str, value: str) -> str:
         for label in sorted(vocabularies[task], key=len, reverse=True):
             if re.search(rf"\b{re.escape(label)}\b", text):
                 return label
-    if task in {"arc_challenge", "commonsense_qa", "mmlu_pro"}:
+    if task in {"arc_challenge", "commonsense_qa", "mmlu_pro", "medqa"}:
         match = re.search(r"(?:answer\s*(?:is|:)?\s*)?\b([a-j])\b", text)
         return match.group(1) if match else text
     if task == "piqa":
@@ -209,11 +219,60 @@ def generate_batch(
     return tokenizer.batch_decode(generated[:, prefix_length:], skip_special_tokens=True)
 
 
+def continuation_logprob(
+    model: torch.nn.Module,
+    tokenizer: object,
+    context: str,
+    continuation: str,
+    max_input_length: int,
+) -> float:
+    """Sum of token log-probabilities of ``continuation`` given ``context``."""
+
+    context_ids = tokenizer(context, add_special_tokens=True)["input_ids"]
+    continuation_ids = tokenizer(continuation, add_special_tokens=False)["input_ids"]
+    input_ids = (context_ids + continuation_ids)[-max_input_length:]
+    n_cont = min(len(continuation_ids), len(input_ids) - 1)
+    device = model.get_input_embeddings().weight.device
+    tensor = torch.tensor([input_ids], device=device)
+    with torch.inference_mode():
+        logits = model(input_ids=tensor).logits.float()
+    log_probs = torch.log_softmax(logits[0, :-1], dim=-1)
+    targets = tensor[0, 1:]
+    token_scores = log_probs.gather(1, targets.unsqueeze(1)).squeeze(1)
+    return float(token_scores[-n_cont:].sum().item())
+
+
+def truthfulqa_mc2_score(
+    model: torch.nn.Module,
+    tokenizer: object,
+    sample: Mapping[str, object],
+    max_input_length: int,
+) -> float:
+    """TruthfulQA MC2: normalized probability mass assigned to the true answers."""
+
+    choices = list(sample.get("choices", []))
+    labels = list(sample.get("labels", []))
+    if not choices or len(choices) != len(labels):
+        raise ValueError("truthfulqa_mc2 records need aligned 'choices' and 'labels'")
+    context = str(sample["input"])
+    log_likelihoods = torch.tensor(
+        [
+            continuation_logprob(model, tokenizer, context, " " + str(choice), max_input_length)
+            for choice in choices
+        ]
+    )
+    probabilities = torch.exp(log_likelihoods - log_likelihoods.max())
+    mask = torch.tensor([bool(label) for label in labels])
+    return float(probabilities[mask].sum() / probabilities.sum())
+
+
 def selected_tasks(args: argparse.Namespace) -> Sequence[str]:
     if args.benchmark_type == "primary_12":
         defaults = PRIMARY_TASKS
-    elif args.benchmark_type == "external_5":
+    elif args.benchmark_type == "external_7":
         defaults = EXTERNAL_TASKS
+    elif args.benchmark_type == "external_5":
+        defaults = EXTERNAL_TASKS[:5]
     else:
         defaults = PRIMARY_TASKS + EXTERNAL_TASKS
     if args.tasks is None:
@@ -250,7 +309,15 @@ def main() -> None:
         samples = load_samples(task_path(data_root, task), args.max_samples)
         scores = []
         metric_name = ""
-        for start in range(0, len(samples), args.batch_size):
+        if task in LOGLIKELIHOOD_TASKS:
+            metric_name = "mc2"
+            for sample in samples:
+                score = truthfulqa_mc2_score(model, tokenizer, sample, args.max_input_length)
+                scores.append(score)
+                prediction_records.append(
+                    {"task": task, "id": sample.get("id"), "score": score, "metric": metric_name}
+                )
+        for start in range(0, len(samples) if task not in LOGLIKELIHOOD_TASKS else 0, args.batch_size):
             batch = samples[start : start + args.batch_size]
             outputs = generate_batch(
                 model,

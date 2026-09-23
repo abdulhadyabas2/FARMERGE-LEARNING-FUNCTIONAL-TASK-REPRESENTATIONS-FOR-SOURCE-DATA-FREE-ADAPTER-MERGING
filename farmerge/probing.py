@@ -375,7 +375,7 @@ class FunctionalProber:
         seed: int = 42,
         disable_adapters: bool = True,
     ) -> Dict[str, torch.Tensor]:
-        """Capture a bounded sample of base-model inputs for Eq. 11.
+        """Capture a bounded sample of base-model inputs for Eq. 9.
 
         Reservoir sampling keeps memory bounded while retaining token-level
         activations. Module names match ``model.named_modules()`` and are used by

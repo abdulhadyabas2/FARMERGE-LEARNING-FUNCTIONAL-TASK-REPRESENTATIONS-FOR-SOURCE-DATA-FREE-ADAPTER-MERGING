@@ -1,96 +1,698 @@
 {
-  "dataset_name": "Super-NaturalInstructions Partition for FARMerge",
-  "total_tasks": 80,
-  "meta_train_tasks_count": 60,
-  "validation_tasks_count": 10,
-  "unseen_test_tasks_count": 10,
-  "split_strategy": "Disjoint Task-Type Partitioning (No task-type overlap between Train, Val, and Test)",
-  "task_manifest": {
+  "dataset_name": "Official Super-NaturalInstructions (v2.5) 80-Task Audited Manifest",
+  "repository": "https://github.com/allenai/natural-instructions",
+  "git_commit": "3a9e5b72e5f8841c66708bcfb40092c2b7405e32",
+  "split_counts": {
+    "meta_train": 60,
+    "validation": 10,
+    "unseen_test": 10
+  },
+  "screening_scope": "Canonical task IDs, duplicate-free partitions, and direct primary-benchmark name matches only; no semantic-overlap guarantee.",
+  "dataset_family_disjoint": false,
+  "split_source_families": {
     "meta_train_60": [
-      "task001_sentiment_analysis_yelp",
-      "task002_hate_speech_detection",
-      "task003_stance_detection",
-      "task004_intent_classification",
-      "task005_emotion_recognition",
-      "task006_spam_filtering",
-      "task007_topic_categorization_news",
-      "task008_subjectivity_analysis",
-      "task009_sarcasm_detection",
-      "task010_irony_detection",
-      "task011_political_leaning",
-      "task012_toxicity_scoring",
-      "task013_complaint_detection",
-      "task014_urgency_classification",
-      "task015_dialogue_act_tagging",
-      "task016_named_entity_recognition",
-      "task017_keyword_extraction",
-      "task018_event_extraction",
-      "task019_relation_extraction",
-      "task020_coreference_resolution",
-      "task021_pos_tagging",
-      "task022_semantic_role_labeling",
-      "task023_dependency_parsing_head",
-      "task024_temporal_relation_extraction",
-      "task025_acronym_expansion",
-      "task026_definition_extraction",
-      "task027_clinical_entity_extraction",
-      "task028_location_normalization",
-      "task029_product_attribute_extraction",
-      "task030_quote_attribution",
-      "task031_text_simplification",
-      "task032_paraphrase_generation",
-      "task033_formality_style_transfer",
-      "task034_politeness_transfer",
-      "task035_grammar_error_correction",
-      "task036_active_to_passive_conversion",
-      "task037_spelling_correction",
-      "task038_headline_generation",
-      "task039_sentence_compression",
-      "task040_metaphor_generation",
-      "task041_gender_neutral_rewriting",
-      "task042_casual_to_professional_transfer",
-      "task043_dialect_normalization",
-      "task044_sentence_splitting",
-      "task045_sentence_fusion",
-      "task046_cloze_completion",
-      "task047_span_selection_qa",
-      "task048_yes_no_fact_checking",
-      "task049_table_cell_qa",
-      "task050_multiple_choice_reading_comp",
-      "task051_extractive_summarization",
-      "task052_dialogue_state_tracking",
-      "task053_passage_ranking",
-      "task054_faq_retrieval",
-      "task055_passage_title_matching",
-      "task056_context_continuation",
-      "task057_document_sectioning",
-      "task058_cause_effect_identification",
-      "task059_logical_connective_filling",
-      "task060_word_sense_disambiguation"
+      "abductivenli",
+      "asset",
+      "civil",
+      "commongen",
+      "contextualabusedetection",
+      "detoxifying-lms",
+      "enhanced",
+      "essential",
+      "help",
+      "imdb",
+      "logic2text",
+      "mctaco",
+      "multirc",
+      "qa",
+      "qasc",
+      "quoref",
+      "remove",
+      "smsspamcollection",
+      "timetravel",
+      "winogrande"
     ],
     "validation_10": [
-      "task061_string_reversal_logic",
-      "task062_caesar_cipher_decoding",
-      "task063_anagram_generation",
-      "task064_word_sorting_alphabetical",
-      "task065_acronym_creation",
-      "task066_syllable_counting",
-      "task067_rhyme_generation",
-      "task068_base_conversion_binary_hex",
-      "task069_json_syntax_validation",
-      "task070_regex_pattern_matching"
+      "bigbench",
+      "conala",
+      "identify",
+      "mctaco",
+      "swap"
     ],
     "unseen_test_10": [
-      "task071_first_order_logic_proof",
-      "task072_spatial_navigation_reasoning",
-      "task073_temporal_order_inference",
-      "task074_counterfactual_simulation",
-      "task075_abductive_hypothesis_generation",
-      "task076_fallacy_detection_in_debate",
-      "task077_analogical_relation_mapping",
-      "task078_constraint_satisfaction_puzzle",
-      "task079_causal_chain_inversion",
-      "task080_counterfactual_event_prediction"
+      "semeval",
+      "storycloze",
+      "storycommonsense",
+      "tellmewhy"
     ]
+  },
+  "cross_split_source_family_overlap": {
+    "meta_train_60__validation_10": [
+      "mctaco"
+    ],
+    "meta_train_60__unseen_test_10": [],
+    "validation_10__unseen_test_10": []
+  },
+  "tasks": {
+    "task001_quoref_question_generation": {
+      "split": "meta_train_60",
+      "category": "question_answering_and_comprehension",
+      "source_family": "quoref",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "9a3422ffd3e0c213361c0c95fb610496c26e80052f4002bc7db112b2a4630a71"
+    },
+    "task002_quoref_answer_generation": {
+      "split": "meta_train_60",
+      "category": "question_answering_and_comprehension",
+      "source_family": "quoref",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "32019b8994ea01cfc57c750d6041e9b379a10b3f372420e313905a5a71389fda"
+    },
+    "task003_mctaco_question_generation_event_duration": {
+      "split": "meta_train_60",
+      "category": "question_answering_and_comprehension",
+      "source_family": "mctaco",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "df4495e38fcad6ba87f80fd8e47c2d462848d2278172a1ddee5b6bf72cec34c5"
+    },
+    "task004_mctaco_answer_generation_event_duration": {
+      "split": "meta_train_60",
+      "category": "question_answering_and_comprehension",
+      "source_family": "mctaco",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "3a5c6fd87ce2796aecbdfb6eb0cac203d67ee5f1addc83d7a88a9b17b2d527f9"
+    },
+    "task006_mctaco_question_generation_transient_stationary": {
+      "split": "meta_train_60",
+      "category": "question_answering_and_comprehension",
+      "source_family": "mctaco",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "efecaf5e9dbd593d76e8278e69e42ed7e2c1264c1dd10ce84e949adfcf17c330"
+    },
+    "task007_mctaco_answer_generation_transient_stationary": {
+      "split": "meta_train_60",
+      "category": "question_answering_and_comprehension",
+      "source_family": "mctaco",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "898f88d7c26f182fdb81c4d2f528f25ec0201d9fc943c362a01fe579817e3d25"
+    },
+    "task009_mctaco_question_generation_event_ordering": {
+      "split": "meta_train_60",
+      "category": "question_answering_and_comprehension",
+      "source_family": "mctaco",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "e47d86e97d2c61fe8a2eb5ff3aecb7bd45b8711f9ab66bc58484666ea691fe78"
+    },
+    "task010_mctaco_answer_generation_event_ordering": {
+      "split": "meta_train_60",
+      "category": "question_answering_and_comprehension",
+      "source_family": "mctaco",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "70415268cc4ed41bea6cab18e1155d964aa147e2a9a4ac597b9ab36b0d1f5c7d"
+    },
+    "task012_mctaco_question_generation_absolute_timepoint": {
+      "split": "meta_train_60",
+      "category": "question_answering_and_comprehension",
+      "source_family": "mctaco",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "9a394b1936657a6a88a056cf8478f24e511b98fc5647e6739f6f4cce53f84019"
+    },
+    "task013_mctaco_answer_generation_absolute_timepoint": {
+      "split": "meta_train_60",
+      "category": "question_answering_and_comprehension",
+      "source_family": "mctaco",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "cceb84e3c7546f13e690bd3f18835a69b2c4e97940e0fec33ebc89fff04e211e"
+    },
+    "task015_mctaco_question_generation_frequency": {
+      "split": "meta_train_60",
+      "category": "question_answering_and_comprehension",
+      "source_family": "mctaco",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "e4e615c1c049285b1a417a9ebb03c535311ae1910bba174fb0ce9e51a4543466"
+    },
+    "task019_mctaco_temporal_reasoning_category": {
+      "split": "meta_train_60",
+      "category": "question_answering_and_comprehension",
+      "source_family": "mctaco",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "ad8b031b2422a5f74cb4af444f970dd797a6c712088bcbbdab5717ba79d7fa25"
+    },
+    "task020_mctaco_span_based_question": {
+      "split": "meta_train_60",
+      "category": "question_answering_and_comprehension",
+      "source_family": "mctaco",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "8757e7f4d7ff4919c90b3ea0100727748d25e59b5f16f89267b4b862b991e562"
+    },
+    "task048_multirc_question_generation": {
+      "split": "meta_train_60",
+      "category": "question_answering_and_comprehension",
+      "source_family": "multirc",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "24d98ab185352f41573d57a440ed200c094c05e5420b8830df62433eedb11176"
+    },
+    "task050_multirc_answerability": {
+      "split": "meta_train_60",
+      "category": "question_answering_and_comprehension",
+      "source_family": "multirc",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "d032a84b3fae7aeb78bc9e0446c48f8e535740f9c5d026db07a1a6084c6c632a"
+    },
+    "task016_mctaco_answer_generation_frequency": {
+      "split": "meta_train_60",
+      "category": "information_extraction_and_tagging",
+      "source_family": "mctaco",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "b3b0a9ce8bf87de6155a8aaf6787b3de0df3eb02eb857ee70dde4050f7fd2c4c"
+    },
+    "task017_mctaco_wrong_answer_generation_frequency": {
+      "split": "meta_train_60",
+      "category": "information_extraction_and_tagging",
+      "source_family": "mctaco",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "5cba0c70a23c2b25525c2b32277e258d5c98d5654fbdc991a92d7cee6327b4f7"
+    },
+    "task018_mctaco_temporal_reasoning_presence": {
+      "split": "meta_train_60",
+      "category": "information_extraction_and_tagging",
+      "source_family": "mctaco",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "492c12a1a1eed353baa99f928bb9e423b0ce16f2b0b15348f7cb170bd0fa77ac"
+    },
+    "task029_winogrande_full_object": {
+      "split": "meta_train_60",
+      "category": "information_extraction_and_tagging",
+      "source_family": "winogrande",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "529453a9baa2888790d3d79daf50e02b083156a400e18ea498429ff8fc0c6e84"
+    },
+    "task030_winogrande_full_person": {
+      "split": "meta_train_60",
+      "category": "information_extraction_and_tagging",
+      "source_family": "winogrande",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "7ee1d7b5fdc9588f7bd587cd4cd95e0a01877ce7bb76ecf6686b628a2899b451"
+    },
+    "task031_winogrande_question_generation_object": {
+      "split": "meta_train_60",
+      "category": "information_extraction_and_tagging",
+      "source_family": "winogrande",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "c1916ed578e29090cacd4d9f48b8600373136f0d333a76d1753970598dd78eaf"
+    },
+    "task032_winogrande_question_generation_person": {
+      "split": "meta_train_60",
+      "category": "information_extraction_and_tagging",
+      "source_family": "winogrande",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "356cda08e5cbd38ba51a2ab3774589336569aa912b7f00f9d282d7154c13df7d"
+    },
+    "task033_winogrande_answer_generation": {
+      "split": "meta_train_60",
+      "category": "information_extraction_and_tagging",
+      "source_family": "winogrande",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "ceb126c99a9a6ad7e2462f63fdbdaa69dab0921124e467ecbb8d98e493be25da"
+    },
+    "task034_winogrande_question_modification_object": {
+      "split": "meta_train_60",
+      "category": "information_extraction_and_tagging",
+      "source_family": "winogrande",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "c7f8f11e7582b8e0e3bf4de65f9aedcfa6f4ecf60915db50518c19298ddc676b"
+    },
+    "task035_winogrande_question_modification_person": {
+      "split": "meta_train_60",
+      "category": "information_extraction_and_tagging",
+      "source_family": "winogrande",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "2527776a5892f82f53de2af6cf3169ff5fedf1e30cf8f3a7c70880f7f8364a2b"
+    },
+    "task043_essential_terms_answering_incomplete_questions": {
+      "split": "meta_train_60",
+      "category": "information_extraction_and_tagging",
+      "source_family": "essential",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "5fa40aa8e4220b8defbde379ae708a52a179dcc69c3ca7b296103972dda82a01"
+    },
+    "task044_essential_terms_identifying_essential_words": {
+      "split": "meta_train_60",
+      "category": "information_extraction_and_tagging",
+      "source_family": "essential",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "6f124aeae48c7625817264d4fb9785fa6c595e15e73fad14b2bb32b7d7f12012"
+    },
+    "task1391_winogrande_easy_answer_generation": {
+      "split": "meta_train_60",
+      "category": "information_extraction_and_tagging",
+      "source_family": "winogrande",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "63b472d9bec107d23b5f19112db3a9c548b391ebc3d09d287f75748965a94ee6"
+    },
+    "task1519_qa_srl_question_generation": {
+      "split": "meta_train_60",
+      "category": "information_extraction_and_tagging",
+      "source_family": "qa",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "75fbe3c763fdefd55db2c26175fe931ab75e0f49e76b8ce65d8f6a811f39862d"
+    },
+    "task1520_qa_srl_answer_generation": {
+      "split": "meta_train_60",
+      "category": "information_extraction_and_tagging",
+      "source_family": "qa",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "0ad72bd26c48ad3e467de19c5b8fbe95f3a45515bc192e75304b28073e68d17a"
+    },
+    "task039_qasc_find_overlapping_words": {
+      "split": "meta_train_60",
+      "category": "rewriting_and_simplification",
+      "source_family": "qasc",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "f87f857faa07b181a08820d6e8ba95a7938e8ae6a6c6bc46301c5639657b976a"
+    },
+    "task040_qasc_question_generation": {
+      "split": "meta_train_60",
+      "category": "rewriting_and_simplification",
+      "source_family": "qasc",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "3cec150f7ea080bb6f1861ab7b0e341e2457605737da7badb612ef2172bd398f"
+    },
+    "task041_qasc_answer_generation": {
+      "split": "meta_train_60",
+      "category": "rewriting_and_simplification",
+      "source_family": "qasc",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "f387b8f7e5ffa5dfb1c635e30cbbfb541c08c1dbcd47aa38f2a680cec77accaa"
+    },
+    "task042_qasc_incorrect_option_generation": {
+      "split": "meta_train_60",
+      "category": "rewriting_and_simplification",
+      "source_family": "qasc",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "9da674340e308d0329336dc67d6fb5002d49a0d7e6e7861d9ee32a4148503eb8"
+    },
+    "task049_multirc_questions_needed_to_answer": {
+      "split": "meta_train_60",
+      "category": "rewriting_and_simplification",
+      "source_family": "multirc",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "3ed221235b0abb416ac2014fb11b6a865c3820ddb59bde4d7b391710834115fd"
+    },
+    "task051_multirc_correct_answer_single_sentence": {
+      "split": "meta_train_60",
+      "category": "rewriting_and_simplification",
+      "source_family": "multirc",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "751776beaa53524dca0d03078211cbf38b2930f4ade02457a3ec726089614a5e"
+    },
+    "task052_multirc_identify_bad_question": {
+      "split": "meta_train_60",
+      "category": "rewriting_and_simplification",
+      "source_family": "multirc",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "39839f5e3dacff519292ae645ec0f2afb73283e9b21c261971b2f303113794eb"
+    },
+    "task053_multirc_correct_bad_question": {
+      "split": "meta_train_60",
+      "category": "rewriting_and_simplification",
+      "source_family": "multirc",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "7b7469bf5698abc54783af7a7ba24f01936153a8d37cb38a9e0f47eaf1e658de"
+    },
+    "task054_multirc_write_correct_answer": {
+      "split": "meta_train_60",
+      "category": "rewriting_and_simplification",
+      "source_family": "multirc",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "718e46b54e9d653a78854fd529751b99d767a2a6b83cc918850eb28291aed2c4"
+    },
+    "task055_multirc_write_incorrect_answer": {
+      "split": "meta_train_60",
+      "category": "rewriting_and_simplification",
+      "source_family": "multirc",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "0e0aaa3e18673c195ede3071a65a530dc0be96e5ef318ff235add7ae1f35ea6d"
+    },
+    "task102_commongen_sentence_generation": {
+      "split": "meta_train_60",
+      "category": "rewriting_and_simplification",
+      "source_family": "commongen",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "d76d83ddfc4794801b209a5a05c4637d4c73c74d973632133b428edde8ec753a"
+    },
+    "task110_logic2text_sentence_generation": {
+      "split": "meta_train_60",
+      "category": "rewriting_and_simplification",
+      "source_family": "logic2text",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "000cf600a721704d0dad73b0817a73fd89a7f888d6ab44c6af01d4e0144469ce"
+    },
+    "task111_asset_sentence_simplification": {
+      "split": "meta_train_60",
+      "category": "rewriting_and_simplification",
+      "source_family": "asset",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "bed7e3f7235a43c891d0c8c51bd2ccc2346be3b3b4e7dcad235e80ba45a210e4"
+    },
+    "task112_asset_simple_sentence_identification": {
+      "split": "meta_train_60",
+      "category": "rewriting_and_simplification",
+      "source_family": "asset",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "382347392c3adb0b9d65bdbe1dd1c9e53c3cbebb481329398afbd242dd0beef3"
+    },
+    "task275_enhanced_wsc_paraphrase_generation": {
+      "split": "meta_train_60",
+      "category": "rewriting_and_simplification",
+      "source_family": "enhanced",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "5eed5f693ebef97a7f31ad3836c1d43df89b105d18a5b43ecec343853df7bd50"
+    },
+    "task065_timetravel_consistent_sentence_classification": {
+      "split": "meta_train_60",
+      "category": "classification_and_semantics",
+      "source_family": "timetravel",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "25fa0eff7fb6a107f620b0e40081bf8def1bd064f9afb88477a61b4061840803"
+    },
+    "task066_timetravel_binary_consistency_classification": {
+      "split": "meta_train_60",
+      "category": "classification_and_semantics",
+      "source_family": "timetravel",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "c6d2f84cead00e316db2dc5084b7769690c6ed573926b7cb6544ff13ec10f81b"
+    },
+    "task067_abductivenli_answer_generation": {
+      "split": "meta_train_60",
+      "category": "classification_and_semantics",
+      "source_family": "abductivenli",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "3e3bb7aade6da4ca94061fd6fc69c4fe7c5bb08e007c52e4edc45a04d2c314b7"
+    },
+    "task068_abductivenli_incorrect_answer_generation": {
+      "split": "meta_train_60",
+      "category": "classification_and_semantics",
+      "source_family": "abductivenli",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "4056a18925096f6f06981800b3b4df1016a33cfb8d848bfa50f3acd4f23fc1ff"
+    },
+    "task069_abductivenli_classification": {
+      "split": "meta_train_60",
+      "category": "classification_and_semantics",
+      "source_family": "abductivenli",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "22364b5e1b5fdc31c33fc5f2db8f2faea58976d157ee307f0bbfbf10988f27bc"
+    },
+    "task070_abductivenli_incorrect_classification": {
+      "split": "meta_train_60",
+      "category": "classification_and_semantics",
+      "source_family": "abductivenli",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "fe09a1c860078699205ad205f6f985310645c7ae4f816b5cf0a85a292e3345f7"
+    },
+    "task071_abductivenli_answer_generation": {
+      "split": "meta_train_60",
+      "category": "classification_and_semantics",
+      "source_family": "abductivenli",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "31d5bf9ab4d9b88957766c9524d3b1ef1c3f7191cafe2b764ac48d2ccc94e10f"
+    },
+    "task072_abductivenli_answer_generation": {
+      "split": "meta_train_60",
+      "category": "classification_and_semantics",
+      "source_family": "abductivenli",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "c692e56913ed7d2e6790d34912b63d833302ee4bad65f6fa9df0aeb2ba60dbaf"
+    },
+    "task108_contextualabusedetection_classification": {
+      "split": "meta_train_60",
+      "category": "classification_and_semantics",
+      "source_family": "contextualabusedetection",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "b05466bbd8661b750644bde7c3884c594b0c61dc2c2c70510d35de7ced53f5a6"
+    },
+    "task109_smsspamcollection_spamsmsdetection": {
+      "split": "meta_train_60",
+      "category": "classification_and_semantics",
+      "source_family": "smsspamcollection",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "46abc751a82f5205cdbd538cc8e2a033c1366e928f183e61245fd09d0d858370"
+    },
+    "task115_help_advice_classification": {
+      "split": "meta_train_60",
+      "category": "classification_and_semantics",
+      "source_family": "help",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "33a10bc429eaed890dace1ab274389ee8217de2f54b7bb9c55af930611273e5c"
+    },
+    "task137_detoxifying-lms_classification_toxicity": {
+      "split": "meta_train_60",
+      "category": "classification_and_semantics",
+      "source_family": "detoxifying-lms",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "c7b18c42ff11772276d80842f14e352851798dd2ca012950532113fa81c0f424"
+    },
+    "task205_remove_even_elements": {
+      "split": "meta_train_60",
+      "category": "classification_and_semantics",
+      "source_family": "remove",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "f1d0aeb38f3ca916abd52053f4b7f0c02594e648f4829967760a22b61bf1dfd0"
+    },
+    "task284_imdb_classification": {
+      "split": "meta_train_60",
+      "category": "classification_and_semantics",
+      "source_family": "imdb",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "2fd51be2071cd37898e6d8b18b582aaafea4e36f4b24b8fe049822a7e78bab2a"
+    },
+    "task1720_civil_comments_toxicity_classification": {
+      "split": "meta_train_60",
+      "category": "classification_and_semantics",
+      "source_family": "civil",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "4b33442b66788002bebf70e0bb98b742721bf7bff432d725cdf7033110bc2511"
+    },
+    "task021_mctaco_grammatical_logical": {
+      "split": "validation_10",
+      "category": "logic_and_symbolic_manipulation",
+      "source_family": "mctaco",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "887b761990bdfdb2c47b742163bda20a95c6e7505ca2b35829b9849970f72057"
+    },
+    "task062_bigbench_repeat_copy_logic": {
+      "split": "validation_10",
+      "category": "logic_and_symbolic_manipulation",
+      "source_family": "bigbench",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "40427d1c75a626183bd8b29d1cd8b3dbb473e0c24bd4479640b9f9d6878db34b"
+    },
+    "task079_conala_concat_strings": {
+      "split": "validation_10",
+      "category": "logic_and_symbolic_manipulation",
+      "source_family": "conala",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "5eacb6d0933bb6bb55cdfaefe1c13e68455cfcea77a0b86e74920143e6d0dd40"
+    },
+    "task088_identify_typo_verification": {
+      "split": "validation_10",
+      "category": "logic_and_symbolic_manipulation",
+      "source_family": "identify",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "65c82afb0949fdd5ab2af72e37f06b6c09baeb6eb8f8c5e9643a985548cd0fcd"
+    },
+    "task089_swap_words_verification": {
+      "split": "validation_10",
+      "category": "logic_and_symbolic_manipulation",
+      "source_family": "swap",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "205dd1b2bf0e806df04838b600feee9e7d543a7236852d3c2c8c23b126964ed8"
+    },
+    "task093_conala_normalize_lists": {
+      "split": "validation_10",
+      "category": "logic_and_symbolic_manipulation",
+      "source_family": "conala",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "d4232e3136ea1471f390afe4e0599a34fa5fb1c978cbc12f61b0fc055a84c583"
+    },
+    "task094_conala_calculate_mean": {
+      "split": "validation_10",
+      "category": "logic_and_symbolic_manipulation",
+      "source_family": "conala",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "5e7abfc10fd2970759496b8b0b767c0e77b75ab82199935f53a821c50433a0ce"
+    },
+    "task095_conala_max_absolute_value": {
+      "split": "validation_10",
+      "category": "logic_and_symbolic_manipulation",
+      "source_family": "conala",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "82862792b76ba8c39cdb2494f6e8c13bd5007734a2cdc118d4249374622ce204"
+    },
+    "task096_conala_list_index_subtraction": {
+      "split": "validation_10",
+      "category": "logic_and_symbolic_manipulation",
+      "source_family": "conala",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "cb6ca8425e59d26587d3fb06206e9162a0c3b8db881d3f47e9915fc67767b567"
+    },
+    "task097_conala_remove_duplicates": {
+      "split": "validation_10",
+      "category": "logic_and_symbolic_manipulation",
+      "source_family": "conala",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "dacbd114e990b7f23936dfa71596df3e3bc08b142721b025f79e31b708a6173a"
+    },
+    "task104_semeval_2019_task10_closed_vocabulary_mathematical_answer_generation": {
+      "split": "unseen_test_10",
+      "category": "counterfactual_and_causal_reasoning",
+      "source_family": "semeval",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "27615a90951eecd142f31d3b18bc1ab5d2664ca1eaed413f262379ba5700b5b9"
+    },
+    "task118_semeval_2019_task10_open_vocabulary_mathematical_answer_generation": {
+      "split": "unseen_test_10",
+      "category": "counterfactual_and_causal_reasoning",
+      "source_family": "semeval",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "8e20c148cd2bf00b5517b040e0044bd8694aefa80aa242d42b8a11ef01abb428"
+    },
+    "task119_semeval_2019_task10_geometric_mathematical_answer_generation": {
+      "split": "unseen_test_10",
+      "category": "counterfactual_and_causal_reasoning",
+      "source_family": "semeval",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "97ee1f9df472e8d4319b00d25ff9e351823b5061c47b8dc181d982187d82fb02"
+    },
+    "task290_tellmewhy_question_answerability": {
+      "split": "unseen_test_10",
+      "category": "counterfactual_and_causal_reasoning",
+      "source_family": "tellmewhy",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "058073c36dd93309c118ac83663306bf98dd4668aa7376aeaedff45987567c3c"
+    },
+    "task291_semeval_2020_task4_commonsense_validation": {
+      "split": "unseen_test_10",
+      "category": "counterfactual_and_causal_reasoning",
+      "source_family": "semeval",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "0eb5088f601577faa137197604678eaf48f78a72328b074aa68d1515d6f41d10"
+    },
+    "task292_storycommonsense_character_text_generation": {
+      "split": "unseen_test_10",
+      "category": "counterfactual_and_causal_reasoning",
+      "source_family": "storycommonsense",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "aac5e2ff0294752b055e7b40cdff47615508694bf53d40a73dfe08af9679d16f"
+    },
+    "task293_storycommonsense_emotion_text_generation": {
+      "split": "unseen_test_10",
+      "category": "counterfactual_and_causal_reasoning",
+      "source_family": "storycommonsense",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "3ab9255acbd4d96ec4365e9132c62b740280db42d3d35004501d1328240b791b"
+    },
+    "task294_storycommonsense_motiv_text_generation": {
+      "split": "unseen_test_10",
+      "category": "counterfactual_and_causal_reasoning",
+      "source_family": "storycommonsense",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "c92704e04ef49ba72e36efa46f741207506356a1449230f9a6a8f4687171e984"
+    },
+    "task295_semeval_2020_task4_commonsense_reasoning": {
+      "split": "unseen_test_10",
+      "category": "counterfactual_and_causal_reasoning",
+      "source_family": "semeval",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "4396c3c99dbe0853aff857fe464e3f25b2ed96872d6ab5d8c1b95f8239fd066f"
+    },
+    "task299_storycloze_sentence_generation": {
+      "split": "unseen_test_10",
+      "category": "counterfactual_and_causal_reasoning",
+      "source_family": "storycloze",
+      "sample_budget": 1000,
+      "max_seq_len": 512,
+      "sha256": "1222fd1d3350dd0ed24834da33c157fcb57444d35c6e6796935c14f82cbd3b7b"
+    }
   }
 }

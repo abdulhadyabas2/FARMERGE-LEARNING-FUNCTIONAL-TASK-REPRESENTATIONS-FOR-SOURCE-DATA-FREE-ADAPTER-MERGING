@@ -216,7 +216,7 @@ class ComponentGate(nn.Module):
         dropout: float = 0.1,
     ) -> None:
         super().__init__()
-        # Eq. 13 reuses the set encoder's learned depth embedding e_l.  The gate
+        # Eq. 11 reuses the set encoder's learned depth embedding e_l.  The gate
         # deliberately does not create a second, disconnected embedding table.
         self.layer_embedding_dim = layer_embedding_dim
         self.max_layers = max_layers
@@ -229,7 +229,7 @@ class ComponentGate(nn.Module):
                 nn.Linear(hidden_dim, 1),
             )
         else:
-            # The paper's Eq. 13 is a learned logistic linear gate.
+            # The paper's Eq. 11 is a learned logistic linear gate.
             self.network = nn.Linear(feature_dim, 1)
 
     @staticmethod

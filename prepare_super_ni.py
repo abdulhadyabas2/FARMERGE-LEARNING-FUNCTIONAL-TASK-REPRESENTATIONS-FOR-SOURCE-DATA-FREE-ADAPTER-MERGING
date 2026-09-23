@@ -1,13 +1,14 @@
-"""
-FARMerge: Official Super-NaturalInstructions Manifest Builder & Auditor
-Extracts 80 exact canonical tasks from the official AllenAI natural-instructions catalogue.
-Verifies exact filename presence against official repository task index and guarantees
-zero data leakage against evaluation benchmarks.
+"""Build and audit the FARMerge Super-NaturalInstructions task manifest.
+
+The audit verifies canonical task IDs, duplicate-free task-ID partitions, and direct
+benchmark-name matches. It also reports source-family reuse across partitions. These
+checks do not constitute a semantic-overlap or dataset-family-disjoint guarantee.
 """
 
 import os
 import json
 import hashlib
+import re
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data", "meta_sni")
 os.makedirs(DATA_DIR, exist_ok=True)
@@ -124,18 +125,27 @@ PRIMARY_EVAL_BENCHMARKS = [
     "PIQA", "HellaSwag", "GSM8K", "SVAMP", "MBPP", "XSum"
 ]
 
+
+def source_family(task_id):
+    """Return the first dataset/source token following the numeric task prefix."""
+    match = re.match(r"task\d+_([^_]+)", task_id.lower())
+    return match.group(1) if match else "unknown"
+
 def build_and_verify_manifest():
     all_selected = []
     task_manifest = {}
+    split_task_ids = {}
     
     for split_key, cat_dict in AUTHENTIC_SNI_SPLITS.items():
+        split_task_ids[split_key] = []
         for cat_name, task_list in cat_dict.items():
             for task_id in task_list:
                 # 1. Assert task exists in official AllenAI repository
                 if task_id not in OFFICIAL_AVAILABLE_TASKS:
                     raise ValueError(f"Task {task_id} is NOT found in official AllenAI Natural-Instructions repository!")
                 
-                # 2. Assert zero data leakage with evaluation benchmarks
+                # 2. Reject direct benchmark-name matches. This intentionally does
+                # not claim semantic or source-dataset isolation.
                 for bench in PRIMARY_EVAL_BENCHMARKS:
                     clean_b = bench.lower().replace("-", "")
                     clean_t = task_id.lower()
@@ -145,10 +155,12 @@ def build_and_verify_manifest():
                         raise ValueError(f"Leakage detected: {task_id} contains MNLI!")
                 
                 all_selected.append(task_id)
+                split_task_ids[split_key].append(task_id)
                 sha = hashlib.sha256(task_id.encode("utf-8")).hexdigest()
                 task_manifest[task_id] = {
                     "split": split_key,
                     "category": cat_name,
+                    "source_family": source_family(task_id),
                     "sample_budget": 1000,
                     "max_seq_len": 512,
                     "sha256": sha
@@ -156,6 +168,17 @@ def build_and_verify_manifest():
                 
     assert len(all_selected) == 80, f"Expected 80 tasks, got {len(all_selected)}"
     assert len(set(all_selected)) == 80, "Found duplicates in task manifest!"
+
+    split_families = {
+        split: sorted({source_family(task_id) for task_id in task_ids})
+        for split, task_ids in split_task_ids.items()
+    }
+    cross_split_family_overlap = {}
+    split_names = list(split_families)
+    for index, left in enumerate(split_names):
+        for right in split_names[index + 1:]:
+            overlap = sorted(set(split_families[left]) & set(split_families[right]))
+            cross_split_family_overlap[f"{left}__{right}"] = overlap
     
     meta_json = {
         "dataset_name": "Official Super-NaturalInstructions (v2.5) 80-Task Audited Manifest",
@@ -166,7 +189,13 @@ def build_and_verify_manifest():
             "validation": 10,
             "unseen_test": 10
         },
-        "zero_leakage_guarantee": "Audited zero overlap in prompts, dataset sources, and task IDs with all 12 primary benchmarks.",
+        "screening_scope": (
+            "Canonical task IDs, duplicate-free partitions, and direct primary-"
+            "benchmark name matches only; no semantic-overlap guarantee."
+        ),
+        "dataset_family_disjoint": not any(cross_split_family_overlap.values()),
+        "split_source_families": split_families,
+        "cross_split_source_family_overlap": cross_split_family_overlap,
         "tasks": task_manifest
     }
     
@@ -175,11 +204,18 @@ def build_and_verify_manifest():
         json.dump(meta_json, f, indent=2)
         
     print(f"[SUCCESS] Audited Super-NI Manifest written to: {out_path}")
-    print(f"  • Verified against {len(OFFICIAL_AVAILABLE_TASKS)} official AllenAI tasks.")
-    print(f"  • Meta-Train: 60 tasks (4 categories x 15 tasks)")
-    print(f"  • Validation: 10 tasks (Logic & Symbolic Manipulation)")
-    print(f"  • Unseen Test: 10 tasks (Counterfactual & Causal Reasoning)")
-    print(f"  • Zero-Leakage: PASSED against {PRIMARY_EVAL_BENCHMARKS}")
+    print(f"  - Verified against {len(OFFICIAL_AVAILABLE_TASKS)} official AllenAI tasks.")
+    print("  - Meta-Train: 60 tasks (4 categories x 15 tasks)")
+    print("  - Validation: 10 tasks (Logic & Symbolic Manipulation)")
+    print("  - Unseen Test: 10 tasks (Counterfactual & Causal Reasoning)")
+    print(f"  - Direct benchmark-name screening: PASSED against {PRIMARY_EVAL_BENCHMARKS}")
+    overlapping = {key: value for key, value in cross_split_family_overlap.items() if value}
+    if overlapping:
+        # Reported, not enforced: the paper makes no dataset-family-disjoint claim
+        # (task IDs are disjoint; some source datasets recur across splits).
+        print(f"  - Dataset-family-disjoint: NO (reported, not enforced); overlaps={overlapping}")
+    else:
+        print("  - Dataset-family-disjoint: YES")
 
 if __name__ == "__main__":
     build_and_verify_manifest()

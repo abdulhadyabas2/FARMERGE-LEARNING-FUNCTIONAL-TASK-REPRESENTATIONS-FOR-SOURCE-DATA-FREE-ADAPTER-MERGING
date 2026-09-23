@@ -36,7 +36,7 @@ farmerge/
   adapters.py       PEFT loading, compatibility checks, and serialization
   probing.py        64-probe signatures and base module-input sampling
   encoder.py        layer-aware set encoder, interaction heads, component gate
-  interference.py   measured Eq. 7 and Eq. 8 targets
+  interference.py   measured Eq. 5 and Eq. 6 targets
   metrics.py        interaction error, ranking, calibration, and split audits
   merging.py        SVD components, learned gating, fixed-rank synthesis
   tada.py           official pair TaDA and labelled K-way extension
@@ -157,6 +157,8 @@ python evaluate.py \
 
 MBPP, HumanEval+, and strict IFEval require their official executable or constraint evaluator via `--official_evaluator module:function`.
 
+The paper reports 12 primary tasks (the 11 above plus MBPP) and 7 held-out external suites: MMLU-Pro, BBH, IFEval, MATH-500, HumanEval+, TruthfulQA (MC2) and MedQA. `prepare_external_benchmarks.py` builds all seven locked splits under `data/external/` (run it once to add the TruthfulQA and MedQA files). `evaluate.py --benchmark_type external_7` scores all seven: TruthfulQA uses the 0-shot MC2 normalized-probability metric on the validation split (log-likelihood scoring), and MedQA (USMLE, 4 options) uses 4-shot exact match on the answer letter with four fixed training exemplars.
+
 Audit measured pair predictions (the `--require_family_disjoint` flag checks every row's `family`, `held_out_family`, and `train_families` metadata and rejects leakage):
 
 ```bash
@@ -199,10 +201,10 @@ The tests cover balanced selection from grouped probe files, probe permutation i
 ## Citation
 
 ```bibtex
-@article{farmerge2026,
-  title={FARMerge: Learning Functional Task Representations for Data-Free Adapter Merging},
+@inproceedings{farmerge2027,
+  title={FARMerge: Learning Functional Task Representations for Source-Data-Free Adapter Merging},
   author={Anonymous Authors},
-  journal={International Conference on Learning Representations},
+  booktitle={Submitted to the International Conference on Learning Representations (ICLR)},
   year={2027}
 }
 ```

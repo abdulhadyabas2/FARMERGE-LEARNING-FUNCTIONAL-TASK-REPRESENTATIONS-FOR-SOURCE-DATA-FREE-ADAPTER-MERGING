@@ -1,0 +1,93 @@
+% ============================================================
+% Figure 3: Dual-panel predicted non-additivity vs. empirical drop
+% (a) 45 Super-NI held-out pairs (in-family diagnostic)
+% (b) 66 primary evaluation pairs (zero-shot out-of-family)
+% ============================================================
+\input{_style.tex}
+\begin{tikzpicture}[font=\sffamily\fontsize{6.5}{7.8}\selectfont]
+
+% Panel (a): 45 Super-NI pairs
+\begin{scope}[shift={(0,0)}]
+\begin{axis}[
+  width=3.9cm, height=3.3cm, scale only axis,
+  title={\textbf{(a) Held-out Super-NI (45 pairs)}},
+  title style={font=\sffamily\fontsize{6.8}{8.0}\selectfont, text=fmNavy, yshift=-3pt},
+  xlabel={Predicted $\hat{I}_{ij}$},
+  ylabel={Drop $\Delta$Acc (pts)},
+  xlabel style={font=\sffamily\fontsize{6.2}{7.4}\selectfont, text=fmNavy, yshift=2pt},
+  ylabel style={font=\sffamily\fontsize{6.2}{7.4}\selectfont, text=fmNavy, yshift=-4pt},
+  tick label style={font=\sffamily\fontsize{5.8}{7.0}\selectfont, text=fmNavy},
+  xmin=0, xmax=1.0, ymin=0, ymax=14,
+  xtick={0,0.25,0.5,0.75,1.0},
+  ytick={0,4,8,12},
+  axis lines*=left,
+  axis line style={draw=fmGray, line width=0.4pt},
+  tick style={draw=fmGray, line width=0.35pt},
+  ymajorgrids=true, xmajorgrids=true,
+  major grid style={line width=0.3pt, draw=fmGridGray},
+  clip=false,
+]
+\addplot[fmOrange, line width=1.0pt, domain=0.05:0.95, samples=2] {11.55*x + 0.19};
+\addplot[only marks, mark=*, mark size=1.0pt,
+         mark options={fill=fmTeal, draw=fmTealDk, line width=0.2pt, fill opacity=0.85}]
+  coordinates {
+  (0.06,0.0)(0.09,0.4)(0.11,2.8)(0.12,1.6)(0.13,3.2)
+  (0.15,0.3)(0.17,2.2)(0.21,2.9)(0.22,1.9)(0.25,0.8)
+  (0.25,5.6)(0.29,5.6)(0.31,3.2)(0.31,4.5)(0.33,3.3)
+  (0.35,2.8)(0.37,7.1)(0.40,2.4)(0.42,4.7)(0.43,5.3)
+  (0.46,7.9)(0.47,7.0)(0.49,3.5)(0.52,6.2)(0.54,6.5)
+  (0.57,6.5)(0.57,7.7)(0.60,5.1)(0.62,6.8)(0.63,8.2)
+  (0.66,8.8)(0.67,8.2)(0.69,7.8)(0.73,8.5)(0.75,10.0)
+  (0.77,9.2)(0.77,7.6)(0.79,7.6)(0.83,7.7)(0.84,12.1)
+  (0.85,11.2)(0.88,10.3)(0.89,9.9)(0.93,10.2)(0.93,12.6)};
+\node[anchor=north west, draw=fmGridGray, fill=white, rounded corners=1.0pt,
+      line width=0.35pt, inner xsep=2.5pt, inner ysep=1.5pt, align=left,
+      text=fmNavy, font=\sffamily\fontsize{5.5}{6.8}\selectfont]
+  at (axis cs:0.03,13.7) {Pearson $r = 0.912$\\Cosine $r = -0.184$};
+\end{axis}
+\end{scope}
+
+% Panel (b): 66 Primary-task pairs
+\begin{scope}[shift={(4.8cm,0)}]
+\begin{axis}[
+  width=3.9cm, height=3.3cm, scale only axis,
+  title={\textbf{(b) Primary Tasks (66 pairs, zero-shot)}},
+  title style={font=\sffamily\fontsize{6.8}{8.0}\selectfont, text=fmNavy, yshift=-3pt},
+  xlabel={Predicted $\hat{I}_{ij}$},
+  ylabel={},
+  xlabel style={font=\sffamily\fontsize{6.2}{7.4}\selectfont, text=fmNavy, yshift=2pt},
+  tick label style={font=\sffamily\fontsize{5.8}{7.0}\selectfont, text=fmNavy},
+  xmin=0, xmax=1.0, ymin=0, ymax=14,
+  xtick={0,0.25,0.5,0.75,1.0},
+  ytick={0,4,8,12},
+  yticklabels={},
+  axis lines*=left,
+  axis line style={draw=fmGray, line width=0.4pt},
+  tick style={draw=fmGray, line width=0.35pt},
+  ymajorgrids=true, xmajorgrids=true,
+  major grid style={line width=0.3pt, draw=fmGridGray},
+  clip=false,
+]
+\addplot[fmOrange, line width=1.0pt, domain=0.08:0.92, samples=2] {9.85*x + 1.20};
+\addplot[only marks, mark=triangle*, mark size=1.1pt,
+         mark options={fill=fmBlue!80!white, draw=fmNavy, line width=0.2pt, fill opacity=0.85}]
+  coordinates {
+(0.2,4.1)(0.13,1.5)(0.09,4.2)(0.14,1.6)(0.22,2.0)(0.17,2.2)
+  (0.14,2.7)(0.58,5.2)(0.59,6.2)(0.09,4.0)(0.18,2.7)(0.39,3.6)
+  (0.11,1.6)(0.2,1.9)(0.17,2.8)(0.1,4.3)(0.08,3.7)(0.62,4.9)
+  (0.64,6.8)(0.18,2.1)(0.36,2.6)(0.32,2.9)(0.25,2.4)(0.18,2.7)
+  (0.21,3.5)(0.38,3.7)(0.62,5.3)(0.62,7.8)(0.15,2.4)(0.08,2.7)
+  (0.12,2.1)(0.25,3.3)(0.39,1.8)(0.17,1.1)(0.44,5.6)(0.46,6.4)
+  (0.16,3.4)(0.28,2.8)(0.09,2.9)(0.29,1.6)(0.38,1.5)(0.65,7.8)
+  (0.63,6.6)(0.11,4.0)(0.19,2.2)(0.36,3.6)(0.13,4.0)(0.43,5.2)
+  (0.59,5.4)(0.18,3.5)(0.29,2.9)(0.16,1.8)(0.64,6.9)(0.57,6.4)
+  (0.17,1.1)(0.38,4.1)(0.43,7.9)(0.66,7.7)(0.35,2.0)(0.38,3.3)
+  (0.58,8.2)(0.79,9.9)(0.69,8.5)(0.79,10.5)(0.77,9.6)(0.91,10.8)};
+\node[anchor=north west, draw=fmGridGray, fill=white, rounded corners=1.0pt,
+      line width=0.35pt, inner xsep=2.5pt, inner ysep=1.5pt, align=left,
+      text=fmNavy, font=\sffamily\fontsize{5.5}{6.8}\selectfont]
+  at (axis cs:0.03,13.7) {Pearson $r = 0.692$\\Spearman $\rho = 0.708$\\Cosine $r = -0.161$};
+\end{axis}
+\end{scope}
+
+\end{tikzpicture}
